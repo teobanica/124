@@ -1,0 +1,1552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Separation of the Lieb branches in a rubidium gas}
+\author{GPT 6.3 and Teo 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the separation of the particle and hole branches of a repulsive Lieb-Liniger gas at fixed density and momentum. For sufficiently small reduced momentum $x>0$ the normalized separation has a unique critical point as a function of coupling. It is a nondegenerate minimum. We compute 2 terms for its location and value, of leading orders $x^{4/3}$ and $x^{1/3}$ respectively. The proof uses the sharp inequality $HH''<3(H')^2$ for the limiting rapidity density at the edge. We also give an analytic proof that the effective mass ratio $m/m_*$ increases strictly with coupling.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+At what interaction strength do the 2 elementary excitations of a gas of rubidium atoms come closest together? At first sight one might expect a very simple answer. The single-particle energy of a free gas is the familiar parabola. The difficulty with this reasoning is that the 2 excitations have quite different limits as the interaction is switched off. At any fixed positive momentum in the range we consider, one approaches the parabola and the other approaches zero.
+
+Our interest in this question comes from the experiments of Steinhauer \cite{S} and of Mu\~noz de Nova, Golubkov, Kolobov and Steinhauer \cite{N} on sonic horizons in rubidium. In the analogy proposed by Unruh \cite{U}, the role of the velocity of light in the work of Hawking \cite{H} is played by the speed of sound. In \cite{AL} we studied how this speed depends on density in the repulsive Lieb-Liniger gas. There is a natural next question. If one goes a little way out along the common tangent to the 2 dispersion curves, how far apart have the curves become?
+
+This question already makes sense in a gas at rest. In fact Fabbri and collaborators \cite{F} used Bragg spectroscopy to study the response of an array of one-dimensional $^{87}$Rb gases at finite momentum. Meinert and collaborators \cite{Mein} varied the coupling in cesium.
+
+Both experiments probe the density response. We study the 2 dispersion curves in the homogeneous gas at zero temperature.
+
+Denote by $m,n,g$ the mass, line density and repulsive contact coupling, and by $E_{\rm I},E_{\rm II}$ the particle and hole energies of Lieb \cite{Lieb}. We use the variables
+\[
+ x=\frac{p}{\hbar n},\qquad \gamma=\frac{mg}{\hbar^2 n},\qquad
+ W(x,\gamma)=\frac{m}{p^2}\big(E_{\rm I}(p)-E_{\rm II}(p)\big).
+\]
+Throughout the paper $0<x\leq\pi$. Thus at fixed density we vary the coupling while keeping the physical momentum fixed. The factor $m/p^2$ leaves the minimization unchanged and gives the separation a finite limit at zero momentum. That limit is the familiar effective mass ratio $m/m_*$.
+
+Here is a first indication that something interesting happens near the origin. As $\gamma$ decreases to zero the mass ratio tends to zero, whereas $W(x,\gamma)$ tends to $1/2$ for every $x>0$. Moreover the latter limit is approached from below. We obtain the following result.
+
+\begin{introthm}
+For every $0<x\leq\pi$ the function $W(x,\cdot)$ has a global minimum in $(0,\infty)$. Uniformly for these $x$ and all $\gamma>0$ we have
+\[
+ W(x,\gamma)\asymp
+ \min\left\{1,\gamma^{1/4}+\frac{x}{\sqrt\gamma}\right\}.
+\]
+The comparison constants are absolute.
+\end{introthm}
+
+Balancing the 2 terms in this estimate suggests taking $\gamma$ of order $x^{4/3}$. This is precisely where the momentum reaches the crossover scale of Pustilnik and Matveev \cite{PM,PM2}. Their work gives the scale and the limiting dispersion functions. Our problem is to optimize the difference of these functions as the coupling varies, and then to justify this optimization for the original Bethe equations. Both steps are important. Pointwise asymptotics at the crossover would leave open the possibility of a smaller minimum elsewhere.
+
+\begin{introthm}
+For all sufficiently small $x>0$ the global minimum of $W(x,\cdot)$ is unique and nondegenerate. Its position $\gamma_*(x)$ and value $W_*(x)$ satisfy
+\[
+ \begin{aligned}
+ \gamma_*(x)&=C_\gamma x^{4/3}-B_\gamma x^2+o(x^2),\\
+ W_*(x)&=C_W x^{1/3}-B_W x+o(x)
+ \end{aligned}
+\]
+as $x\downarrow0$. Numerically $C_\gamma\simeq0.356928$, $C_W\simeq0.402092$, $B_\gamma\simeq0.212344$ and $B_W\simeq0.052358$.
+\end{introthm}
+
+One can state the limiting problem directly in the notation of Pustilnik and Matveev \cite{PM2}. For their crossover functions $e_\pm(s)$ put $G(s)=e_+(s)-e_-(s)$. The quotient
+\[
+ \frac{G(s)}{s^{7/3}}
+\]
+has a unique critical point $s_*\simeq1.27944$, the solution of $3sG'(s)=7G(s)$ on $s>0$. It is a minimum. Indeed the equivalents $G(s)\sim2s^2$ at zero and $G(s)\sim s^3$ at infinity from \cite{PM2} show why a minimum should occur. Uniqueness requires more information about the intervening region.
+
+The main point is a convexity property. Let $H$ be the limiting rapidity density at the right edge, normalized by $H(0)=1$. Use its integral as a new coordinate, with inverse $L$. We prove
+\[
+ H H''<3(H')^2,\qquad\text{or equivalently}\qquad L'''>0.
+\]
+The constant $3$ is sharp. The inequality makes $L'(t)+L'(-t)$ strictly convex, and this will give uniqueness and simplicity of the root. Pustilnik and Matveev \cite{PM2} discuss the convexity of the dispersion function itself. Here we need one more derivative.
+
+A unique global minimum could coexist with other critical points. To exclude them we need a monotonicity result for the effective mass. We prove it analytically by extending the range of an endpoint expansion from \cite{AL}.
+
+\begin{introthm}
+For all sufficiently small $x>0$, the derivative $\partial_\gamma W(x,\gamma)$ is strictly negative before $\gamma_*(x)$ and strictly positive after it. At $x=0$ the continuous extension $W(0,\gamma)$ is strictly increasing in $\gamma$.
+\end{introthm}
+
+We conjecture that the first assertion of Theorem C holds all the way up to $x=\pi$. The numerical section reports the tests we have made. We do not obtain an explicit lower bound on the range of $x$ covered by Theorems B and C.
+
+The paper is organized as follows. Sections 1 and 2 give the integral equations and a differentiation formula at fixed reduced momentum. Sections 3 and 4 treat the coupling limits and localize the minimum. Sections 5 and 6 construct the edge profile and its integral representations. Section 7 proves the convexity inequality. Sections 8 and 9 give the minimum and its first correction. Sections 10 and 11 deal with the effective mass and exclude the remaining critical points. Section 12 gives numerical results and returns to rubidium.
+
+\medskip
+{\em Acknowledgments.} We thank Claude for independent numerical checks and for suggesting the second terms in Theorem B, the bounds in Corollary 10.3 and the limit in Proposition 12.2.
+
+\section{Particles and holes}
+
+Consider $N$ bosons of mass $m$ on a circle of length $L_0$, with Hamiltonian
+\[
+ -\frac{\hbar^2}{2m}\sum_{j=1}^N\partial_{q_j}^2
+       +g\sum_{i<j}\delta(q_i-q_j),\qquad g>0.
+\]
+We work in the thermodynamic limit $N,L_0\to\infty$ at fixed $n=N/L_0$. For the reduction from a tightly confined atomic gas to a one-dimensional contact interaction we refer to Olshanii \cite{O}. We take the one-dimensional coupling $g$ as given.
+
+The ground state of Lieb and Liniger \cite{LL} fills an interval $[-Q,Q]$ of rapidities. At finite volume the $N$ rapidities are the wave numbers entering the Bethe wave function. Interactions change the relation between this parameter and the momentum of an excitation. There are 2 ways to move a particle to the right, starting from the filled interval. One can take a particle at $Q$ and move it out to $k_+>Q$. One can also take a particle at $k_-<Q$ and move it to $Q$. In the second construction the position left vacant, the hole, labels the excitation.
+
+We measure wave numbers in units $mg/\hbar^2$, momenta in units $mg/\hbar$ and energies in units $mg^2/\hbar^2$. Equivalently $\hbar=m=g=1$ until we return to physical units. With $n$ now measured in the same units as wave number, we have
+\[
+ \gamma=1/n,\qquad x=p/n.
+\]
+We recall the integral representation of the 2 branches \cite{Lieb,PM,PR,Rist}. Our functions $Z,Y$ are the derivatives of the signed momentum and energy with respect to rapidity.
+
+\begin{defn}
+For $Q>0$ put
+\[
+ K(v)=\frac{1}{\pi(1+v^2)},\qquad
+ K_Q u(k)=\int_{-Q}^Q K(k-s)u(s)\,ds.
+\]
+Let $Z=1+K_QZ$ and $Y=k+K_QY$. Define
+\[
+ 2\pi n=\int_{-Q}^Q Z(s)\,ds,\qquad
+ P(k)=\int_Q^k Z(s)\,ds,\qquad E(k)=\int_Q^k Y(s)\,ds.
+\]
+The equations on the interval determine $Z,Y$ there, and the same right hand sides define them on the entire real line.
+\end{defn}
+
+Indeed the norm of $K_Q$ on continuous functions on the interval is $2\arctan(Q)/\pi<1$. The inverse of $1-K_Q$ is given by its Neumann series and preserves positivity. We have $Z\geq1$, with $Z$ even and $Y$ odd. Also $Z$ decreases on the positive half-line. To see this, extend each iterate by zero before convolution. Convolution of 2 even decreasing profiles preserves this property, as one sees first for indicators of centered intervals and then by superposition. The first convolution of the interval indicator is strictly decreasing.
+
+Since $P(0)=-\pi n$, the equations
+\[
+ P(k_+)=p,\qquad P(k_-)=-p,\qquad 0<p\leq\pi n
+\]
+give unique $0\leq k_-<Q<k_+$. The energies are $E_{\rm I}=E(k_+)$ and $E_{\rm II}=-E(k_-)$. In particular the difference involves a sum of signed energies,
+\[
+ W(x,\gamma)=\frac{E(k_+)+E(k_-)}{p^2}.
+\]
+It will be useful to know the sign of this sum before estimating it.
+
+\begin{lem}
+Write $U=Y/Z$. Then $U_k>0$ on the whole line. Consequently $E$ as a function of $P$ is strictly convex, and $W(x,\gamma)>0$ for $0<x\leq\pi$.
+\end{lem}
+
+\begin{proof}
+Differentiation of the quotient gives
+\[
+ Z(k) U_k(k)=1+\int_{-Q}^Q
+ K'(k-s)Z(s)\big(U(s)-U(k)\big)\,ds .
+\]
+On the interval the right hand side is at least one whenever $U$ is increasing there in the weak sense. Rescale $k=Qv$ for $|v|\leq1$. The minimum of $U_k(Qv)$ depends continuously on $Q$ and tends to one as $Q\downarrow0$, by the integral equations. At a first zero of the minimum we would have $Z U_k\geq1$ everywhere on the interval, a contradiction. For fixed $Q$ the same first-zero argument as $k$ increases from $Q$ applies on the exterior, and parity takes care of the other half-line.
+
+Finally $dE/dP=U$ and $d^2E/dP^2=U_k/Z$. Apply strict convexity at the midpoint of $-p,p$, using $E(Q)=0$.
+\end{proof}
+
+Monotonicity of the effective velocity in this setting is also discussed by Doyon, Yoshimura and Caux \cite{DYC}. In the notation above the common slope of the 2 positive energies at $p=0$ is $c=U(Q)$, the sound speed. More generally, if $P(k_\pm(r))=\pm r$, we have
+\[
+ p^2 W=\int_0^p\big(U(k_+(r))-U(k_-(r))\big)\,dr .
+\]
+The integral shows which velocities are being compared. In particular the velocity of the hole is evaluated at the missing rapidity.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.45cm,y=.79cm,font=\small]
+\foreach \y in {2,4,6}{
+ \draw[black!14] (0,\y) -- (3.14159,\y);
+ \node[left] at (0,\y) {$\y$};}
+\foreach \x/\name in {0/0,1/1,2/2,3.14159/\pi}{
+ \draw (\x,0) -- (\x,-.09) node[below] {$\name$};}
+\draw[->] (0,0) -- (3.41,0) node[right] {$x$};
+\draw[->] (0,0) -- (0,6.65) node[right] {$mE/(\hbar n)^2$};
+\draw[densely dashed,black!55,thick] (0,0) -- (3.14159,2.88108)
+node[right] {$cp$};
+\draw[blue!72!black,very thick] plot coordinates {
+  (0.00000,0.000000) (0.04909,0.045524) (0.09817,0.092077) (0.14726,0.139681) (0.19635,0.188360) (0.24544,0.238137)
+  (0.29452,0.289037) (0.34361,0.341086) (0.39270,0.394309) (0.44179,0.448734) (0.49087,0.504388) (0.53996,0.561298)
+  (0.58905,0.619493) (0.63814,0.679001) (0.68722,0.739852) (0.73631,0.802074) (0.78540,0.865697) (0.83449,0.930751)
+  (0.88357,0.997264) (0.93266,1.065267) (0.98175,1.134788) (1.03084,1.205856) (1.07992,1.278501) (1.12901,1.352751)
+  (1.17810,1.428635) (1.22718,1.506178) (1.27627,1.585410) (1.32536,1.666357) (1.37445,1.749044) (1.42353,1.833498)
+  (1.47262,1.919742) (1.52171,2.007802) (1.57080,2.097701) (1.61988,2.189461) (1.66897,2.283105) (1.71806,2.378653)
+  (1.76715,2.476128) (1.81623,2.575548) (1.86532,2.676934) (1.91441,2.780302) (1.96350,2.885672) (2.01258,2.993061)
+  (2.06167,3.102485) (2.11076,3.213959) (2.15984,3.327500) (2.20893,3.443121) (2.25802,3.560837) (2.30711,3.680661)
+  (2.35619,3.802606) (2.40528,3.926684) (2.45437,4.052906) (2.50346,4.181285) (2.55254,4.311830) (2.60163,4.444553)
+  (2.65072,4.579462) (2.69981,4.716568) (2.74889,4.855878) (2.79798,4.997402) (2.84707,5.141148) (2.89616,5.287124)
+  (2.94524,5.435336) (2.99433,5.585793) (3.04342,5.738501) (3.09251,5.893466) (3.14159,6.050694)}
+node[right] {I};
+\draw[magenta!85!black,very thick] plot coordinates {
+  (0.00000,0.000000) (0.04909,0.044517) (0.09817,0.088047) (0.14726,0.130612) (0.19635,0.172229) (0.24544,0.212917)
+  (0.29452,0.252694) (0.34361,0.291577) (0.39270,0.329582) (0.44179,0.366723) (0.49087,0.403016) (0.53996,0.438474)
+  (0.58905,0.473111) (0.63814,0.506939) (0.68722,0.539970) (0.73631,0.572216) (0.78540,0.603686) (0.83449,0.634391)
+  (0.88357,0.664342) (0.93266,0.693546) (0.98175,0.722013) (1.03084,0.749750) (1.07992,0.776766) (1.12901,0.803068)
+  (1.17810,0.828664) (1.22718,0.853558) (1.27627,0.877759) (1.32536,0.901272) (1.37445,0.924102) (1.42353,0.946254)
+  (1.47262,0.967735) (1.52171,0.988549) (1.57080,1.008700) (1.61988,1.028192) (1.66897,1.047031) (1.71806,1.065218)
+  (1.76715,1.082759) (1.81623,1.099657) (1.86532,1.115915) (1.91441,1.131536) (1.96350,1.146523) (2.01258,1.160879)
+  (2.06167,1.174606) (2.11076,1.187707) (2.15984,1.200184) (2.20893,1.212040) (2.25802,1.223276) (2.30711,1.233894)
+  (2.35619,1.243896) (2.40528,1.253284) (2.45437,1.262060) (2.50346,1.270224) (2.55254,1.277779) (2.60163,1.284724)
+  (2.65072,1.291062) (2.69981,1.296794) (2.74889,1.301919) (2.79798,1.306440) (2.84707,1.310357) (2.89616,1.313670)
+  (2.94524,1.316380) (2.99433,1.318487) (3.04342,1.319992) (3.09251,1.320895) (3.14159,1.321196)}
+node[right] {II};
+\draw[<->,thick] (1.96350,1.19) -- (1.96350,2.85);
+\node[anchor=west,fill=white,inner sep=2pt] at (2.03,2.35) {$x^2 W$};
+\end{tikzpicture}
+\caption{The 2 branches at $\gamma=1$, in units of $\hbar^2 n^2/m$. The dashed line is their common tangent. The arrow shows the dimensionless energy difference at $x=5\pi/8$.}
+\end{figure}
+
+\section{Differentiation at fixed reduced momentum}
+
+In the following calculations a subscript $Q$ denotes a partial derivative at fixed $k$, and a prime on a function of $Q$ denotes its ordinary derivative. Write
+\[
+ d=Z(Q;Q),\qquad c=\frac{Y(Q;Q)}{d},\qquad a=\frac{d'}d .
+\]
+The dependence on the interval is indicated by a second argument when needed. Let $R(k,s)$ be the kernel of $(1-K_Q)^{-1}K_Q$, extended in the first variable by the resolvent equation, and write $R_\pm(k)=R(k,\pm Q)$. The kernel is positive, symmetric on the square, and invariant under simultaneous reflection of its arguments.
+
+\begin{lem}
+The following identities hold for all real $k$,
+\[
+ \begin{array}{ll}
+ Z_Q=d(R_++R_-),& Z_k=d(R_--R_+),\\
+ Y_Q=-c Z_k,& Y_k=Z-c Z_Q,\\
+ P_Q=(P-Y)/c,& E_Q=-cZ .
+ \end{array}
+\]
+At the edge they imply $a=2R(Q,-Q)$ and $c'=1-2ac$.
+\end{lem}
+
+\begin{proof}
+For $Z_Q$ differentiation gives the 2 endpoint terms $dK(k-Q)+dK(k+Q)$ in the equation with left hand side $(1-K_Q)Z_Q$. For $Z_k$ integrate by parts in $s$, reversing the sign at $Q$. For $Y$ the 2 endpoint values are $cd,-cd$, and the derivative of the inhomogeneous term with respect to $k$ is one. Applying the inverse proves the first 2 rows. Integration from $Q$ to $k$, including the derivative of the lower limit, gives the last row. Adding the 2 partial derivatives at the edge gives $d'=2dR(Q,-Q)$ and $(cd)'=d-cd'$, as claimed.
+\end{proof}
+
+Integrating $Z_Q$ on the interval gives $2d(d-1)$ by symmetry of $R$ and $Z=1+R1$, where $R1$ denotes integration in the second variable. On the other hand $P(-Q;Q)=-2\pi n$. Differentiating this identity and using $P_Q$ above proves
+\[
+ n'=\frac{d^2}{\pi}=\frac nc,\qquad
+ c=\frac{\pi n}{d^2}.
+\]
+In particular $n$ increases from zero to infinity, since $n\geq Q/\pi$. All functions used so far are real analytic in their parameters away from $Q=0$. Indeed on the fixed interval obtained by scaling, the kernel is analytic in $Q$ near each positive real value and the inverse exists locally by a Neumann expansion about that value. Inversion of $n$ and of $P$ preserves analyticity.
+
+The symmetric second difference defining $W$ extends analytically and evenly to $x=0$. This recovers the effective mass formula of the low momentum expansion, see Petkovi\'c and Ristivojevic \cite{PR}. In our notation it reads
+\[
+ W(0,\gamma)=\frac{U_k(Q)}{d}=\frac{A}{d},
+ \qquad A=1-ca=\frac{1+c'}2.
+\]
+In fact $U_k(Q)=1-ca$ follows directly from the first 2 rows of the lemma. The derivative $c'$ has the useful interpretation $d\log c/d\log n$.
+
+The following identity will enable us to compute a coupling derivative from the values of the undifferentiated solution at just 2 rapidities.
+
+\begin{prop}
+For $p=xn$ put
+\[
+ {\cal D}(k)=Z(k)\big(U(k)^2-c^2\big)-2E(k),\qquad
+ S={\cal D}(k_+)+{\cal D}(k_-).
+\]
+Then $S=-p^2\gamma\,\partial_\gamma W(x,\gamma)$, with $x$ held fixed.
+\end{prop}
+
+\begin{proof}
+Use a dot for $d/d\log n$ at fixed $x$. We have $\dot Q=c$, $\dot p=p$. At either endpoint differentiation of $P(k_\pm)=\pm p$ gives
+\[
+ P-Y+Z\dot k_\pm=P,\qquad \dot k_\pm=U(k_\pm).
+\]
+Hence $\dot E(k_\pm)=-c^2Z(k_\pm)+Y(k_\pm)U(k_\pm)$. The derivative of $p^{-2}$ supplies the term $-2E$ and $\dot W=-\gamma\partial_\gamma W$.
+\end{proof}
+
+There is an important sign convention here. Increasing $Q$ increases the density in our units and decreases $\gamma$. Thus a positive $S$ means that the separation decreases as the physical coupling is increased at fixed density.
+
+\section{The coupling limits}
+
+We start with the simpler end. At strong coupling the leading order approximation is the gas of impenetrable bosons, with $Z=1$, $Y=k$ and $Q=\pi n$. The energies are then $Qp\pm p^2/2$. The first correction is also uniform in momentum.
+
+\begin{prop}
+As $\gamma\to\infty$ we have
+\[
+ W=1-\frac4\gamma+\frac{12}{\gamma^2}+O(\gamma^{-3}),\qquad
+ \gamma W_\gamma=\frac4\gamma-\frac{24}{\gamma^2}+O(\gamma^{-3})
+\]
+uniformly on $0\leq x\leq\pi$, including the effective mass limit.
+\end{prop}
+
+\begin{proof}
+Put $k=Qv$. On bounded $v$ intervals the kernel after scaling is $Q/\pi+O(Q^3)$. Since $\int_{-Q}^Q Z=2\pi n$ and $Y$ is odd, this gives
+\[
+ Z(Qv)=1+2n+O(Q^3),\qquad Y(Qv)/Q=v+O(Q^3).
+\]
+Here $n=Q/\pi+O(Q^2)$. The slope of $Y/(QZ)$ with respect to $P/Q$ is therefore $(1+2n)^{-2}+O(Q^3)$. This gives the expansion of $W$ by the symmetric second difference. All series are analytic near $Q=0$ on a common bounded $v$ interval containing the endpoints, since $p/Q\leq\pi n/Q$ stays bounded. The second difference divided by the squared increment has a removable singularity at zero. Thus we can differentiate the expansion in $n=1/\gamma$ uniformly in $x$.
+\end{proof}
+
+Weak coupling requires information both inside and outside the rapidity interval. The familiar semicircle approximation goes back to the early analysis of the Lieb equation, which also occurs in the condenser problem of Love \cite{Love}. See Hutson \cite{Hutson}, Popov \cite{Popov} and Tracy and Widom \cite{TW}. We need error estimates that remain meaningful up to a distance of order one from the edge. For this purpose an elementary comparison suffices. We write $u\lesssim v$ when $u\leq C v$ with an absolute constant, and $u\asymp v$ for the 2 inequalities.
+
+\begin{lem}
+Let $Q\geq1$ and $F(k)=\sqrt{(Q^2-k^2)_+}$. Throughout $[-Q,Q]$ we have
+\[
+ 0\leq Z(k)-F(k)\lesssim\sqrt Q,\qquad
+ |Y(k)-kF(k)/2|\lesssim Q^{3/2}.
+\]
+On the exterior, for $h\geq0$, we have $Z(Q+h)\asymp1+\sqrt{Q/(1+h)}$. If $h\to\infty$ and $h/Q\to0$, then $Z(Q+h)\sim\sqrt{Q/(2h)}$.
+\end{lem}
+
+\begin{proof}
+For $z=k+i$ write $B= Re\big(\sqrt{Q^2-z^2}\big)$, taking the square root with positive real part. The Cauchy transform of the semicircle gives
+\[
+ K_Q F=B-1,\qquad K_Q(sF(s))(k)=Re\big(z\sqrt{Q^2-z^2}\big)-2k.
+\]
+Indeed $\pi^{-1}\int_{-Q}^Q F(s)/(z-s)\,ds=z-\sqrt{z^2-Q^2}$ with the root equivalent to $z$ at infinity, as follows by $s=Q\cos\theta$. Taking minus the imaginary part yields both formulas, using $s/(z-s)=z/(z-s)-1$ for the second.
+
+On the interval set $r=Q-|k|$. Since the imaginary part of $\sqrt{Q^2-z^2}$ is $-k/B$, we have
+\[
+ B^2=F^2+1+k^2/B^2,\qquad B^2\gtrsim Q(1+r).
+\]
+The lower bound follows from $F^2\geq Qr$ and $B^2\geq |k|$. Subtracting squares gives $0\leq B-F\lesssim\sqrt Q(1+r)^{-3/2}$. The missing mass $(1-K_Q)1$ is at least the tail $\int_r^\infty K(v)\,dv\gtrsim(1+r)^{-1}$. Now
+\[
+ (1-K_Q)(Z-F)=B-F,\quad
+ (1-K_Q)(Y-kF/2)=\frac k2(B-F+1/B).
+\]
+The right sides are bounded in absolute value by constant multiples of $\sqrt Q(1-K_Q)1$ and $Q^{3/2}(1-K_Q)1$, respectively. Positivity of the inverse proves the assertions on the interval.
+
+Outside, $B\leq Z(k)\leq B+C\sqrt Q/(1+h)$ by inserting the first estimate in the equation. For clarity, at $k=Q+h$ rationalizing the equation for $B^2$ gives
+\[
+ B^2=\frac{2k^2}{\sqrt{(k^2-Q^2-1)^2+4k^2}+k^2-Q^2-1}.
+\]
+For $0\leq h\leq1$ this is comparable to $Q$, for $1\leq h\leq Q$ to $Q/h$, and for $h\geq Q$ to one. In the intermediate limit $1\ll h\ll Q$ it is equivalent to $Q/(2h)$, and the error bound above is $o(B)$.
+\end{proof}
+
+Integrating the first estimate proves $n\sim Q^2/4$. We shall repeatedly need differentiated versions of this equivalent, up to several derivatives. We include the argument since differentiating an error term on the real axis alone would be insufficient.
+
+\begin{lem}
+As $R\to\infty$, $n(Rz)/R^2$ tends to $z^2/4$ locally uniformly on $Re(z)>0$, with all derivatives, for the continuation defined by the rescaled integral equation. In particular
+\[
+ \frac cQ\longrightarrow\frac12,\qquad
+ \frac d{\sqrt Q}\longrightarrow\sqrt{\frac\pi2},\qquad
+ Qa\longrightarrow\frac12,\qquad
+ Q^2 V\longrightarrow\frac34,\qquad V=a^2-a'.
+\]
+For each of these 4 quantities every fixed positive power of $Q\partial_Q$ applied to it tends to zero.
+\end{lem}
+
+\begin{proof}
+On $[-1,1]$ the scaled operator is the compression of the Fourier multiplier $\exp(-|\xi|/(Rz))$. This gives a holomorphic operator family in the indicated half-plane. For $u$ supported in $[-1,1]$, Cauchy-Schwarz gives
+\[
+ \int_{-1}^1 |\widehat u(\xi)|^2\,\frac{d\xi}{2\pi}
+ \leq\frac2\pi\|u\|_2^2,\qquad
+ \widehat u(\xi)=\int e^{-iv\xi}u(v)\,dv .
+\]
+On the complement the real part of one minus the multiplier is at least $1-\exp(-Re(1/z)/R)$. Thus on compact subsets the real part of the quadratic form of the identity minus the compression is bounded below by $C\|u\|_2^2/R$ for $R\geq1$, with $C>0$. This also holds for the adjoint, so the inverse exists and has norm $O(R)$.
+
+The continued density is $Rz/(2\pi)$ times the integral of the inverse applied to one. Consequently $n(Rz)/R^2$ is locally bounded. On the positive axis the comparison lemma gives the stated limit. Vitali's theorem and Cauchy's formula prove convergence with all derivatives. Substitute $c=n/n'$, $d^2=\pi n'$ and $a=n''/(2n')$ to finish.
+\end{proof}
+
+We now keep $x$ fixed as $\gamma\downarrow0$. At this end the 2 rapidities are on quite different scales.
+
+\begin{prop}
+For $0<x\leq\pi$ define $u\in[0,1)$ and $b$ by
+\[
+ x=4\int_u^1\sqrt{1-v^2}\,dv,\qquad b=\sqrt{1-u^2}.
+\]
+Then, for fixed $x$, as $\gamma\downarrow0$,
+\[
+ W=\frac12-\frac{4b^3}{3x^2}\sqrt\gamma+o_x(\sqrt\gamma),\qquad
+ \gamma W_\gamma=-\frac{2b^3}{3x^2}\sqrt\gamma+o_x(\sqrt\gamma).
+\]
+In particular $W(x,\cdot)$ has an interior global minimum and only finitely many critical points.
+\end{prop}
+
+\begin{proof}
+By the semicircle bounds $p=xn\sim xQ^2/4$, $k_-/Q\to u$, and
+\[
+ Z(k_-)=Qb+o(Q),\quad U(k_-)=Qu/2+o(Q),\quad
+ E(k_-)=-Q^3 b^3/6+o(Q^3).
+\]
+The last formula follows by integrating $kF(k)/2$. Substitution gives $\mathcal D(k_-)=Q^3 b^3/12+o(Q^3)$.
+
+On the particle side we use 2 integral bounds. Integrating $Z-1=K_QZ$ over the whole line and subtracting the integral over the interval gives
+\[
+ \int_Q^\infty(Z-1)\,dk=Q,\qquad
+ |Y(k)-k|\leq Q(Z(k)-1)\quad(k\geq Q).
+\]
+The inequality follows from $|Y|\leq QZ$ on the interval by positivity of the inverse. In particular
+\[
+ k_+-p=\int_{k_+}^\infty (Z-1)\,dk\in[0,Q],\qquad
+ E(k_+)=k_+^2/2+O(Q^2).
+\]
+For $k\geq2Q$ the integral equation gives $Z(k)-1\lesssim Q^2/k^2$. Thus when $p/Q\to\infty$ we have $k_+-p=O(Q^2/p)$ and $Z(k_+)U(k_+)^2=k_+^2+O(Q^2)$. It follows that
+\[
+ E(k_+)=p^2/2+O(Q^2),\qquad \mathcal D(k_+)=O(Q^2).
+\]
+Adding the 2 contributions, dividing by $p^2$ and using $\sqrt\gamma\sim2/Q$ proves both expansions, the second by the identity for $S$.
+
+The limiting values are $1/2$ and one, and some values are strictly below $1/2$. This gives existence by compactness. The 2 derivative signs exclude zeros near the ends. Real analyticity on the remaining compact interval gives finiteness.
+\end{proof}
+
+\section{Localization of the minimum}
+
+The estimates at fixed $x$ leave a considerable uncertainty when $x$ is small. For instance $x\sim4b^3/3$ as $b\downarrow0$, so the coefficient of $\sqrt\gamma$ in the last expansion grows like $1/x$. We now give a bound valid across the whole range of both variables.
+
+\begin{thm}
+Uniformly for $0\leq x\leq\pi$ and $\gamma>0$ we have
+\[
+ W(x,\gamma)\asymp\min\left\{1,\gamma^{1/4}+x/\sqrt\gamma\right\}.
+\]
+In particular every global minimizer for $x>0$ satisfies $\gamma\asymp x^{4/3}$ as $x\downarrow0$, and the minimum is comparable to $x^{1/3}$.
+\end{thm}
+
+\begin{proof}
+For $Q$ bounded, $\gamma$ is bounded below and both sides are comparable to $1$ by positivity, compactness and the strong coupling expansion. We take $Q$ large enough that $c'(s)\geq1/3$ for all $s\geq Q$, by Section 3.
+
+Let $G(k;Q)=Y(k;Q)-cZ(k;Q)$. The identities in Section 2 yield
+\[
+ G_k=Z-2cdR_-,\qquad G_Q=-c'Z-2cdR_-.
+\]
+At fixed $k>Q$ integrate the second identity up to the interval with right endpoint $k$. Since $G(k;k)=0$ and $Z(k;s)$ increases with $s$, we get
+\[
+ G(k;Q)\geq \frac13\int_Q^k Z(k;s)\,ds
+ \geq \frac{k-Q}{3}Z(k;Q).
+\]
+In the opposite direction $G_k\leq Z$ and $G(Q;Q)=0$ imply $G(k_+(r))\leq r$ and $G(k_-(r))\geq-r$. Hence, with $h(r)=k_+(r)-Q$, monotonicity of $U$ and $Z$ gives
+\[
+ \frac{h(r)}3\leq U(k_+(r))-U(k_-(r))
+       \leq\frac{2r}{Z(Q+h(r))}.
+\]
+
+The exterior estimate of Section 3 implies, writing $h=h(r)$,
+\[
+ r=\int_0^h Z(Q+s)\,ds
+ \asymp h+\sqrt Q\,\frac h{\sqrt{1+h}}\asymp hZ(Q+h).
+\]
+Thus the velocity difference is comparable to $h(r)$. Inverting the last estimate on the ranges $h\leq1$, $1\leq h\leq Q$ and $h\geq Q$ gives respectively $h\asymp r/\sqrt Q$, $h\asymp r^2/Q$ and $h\asymp r$. Equivalently
+\[
+ h(r)/r\asymp Q^{-1/2}+\min\{1,r/Q\}.
+\]
+In particular $h(p/2)\asymp h(p)$. Integrating the velocity difference, using just the last half of the interval for the lower bound, gives $p^2 W\asymp p h(p)$. Substitute $Q\asymp\gamma^{-1/2}$ and $p=x/\gamma$, and extend by continuity at $x=0$.
+
+Finally take $\gamma=x^{4/3}$ as a trial value. At a minimizer the upper bound $O(x^{1/3})$ forces both $\gamma^{1/4}\lesssim x^{1/3}$ and $x/\sqrt\gamma\lesssim x^{1/3}$. They yield the 2 bounds on $\gamma$, and substitution gives the lower bound on the minimum.
+\end{proof}
+
+The proof explains why the particle side alone suffices for localization. It gives a lower bound for the full velocity difference, while its smaller rapidity density also controls the upper bound. To determine the constant in the minimum we need both sides of the edge.
+
+\section{Following the moving edge}
+
+The momentum needed to move a rapidity a distance of order one from $Q$ is of order $d$. It is natural to use $p/d$ as the momentum variable, and to divide $Z$ by its edge value. Put
+\[
+ f(Q,h)=\frac{Z(Q+h;Q)}{d},\quad
+ T(Q,h)=\int_0^h f(Q,y)\,dy,\quad
+ I(Q,h)=\int_0^h T(Q,y)\,dy .
+\]
+Thus $P(Q+h)=dT(Q,h)$. A subscript $Q$ on $f,T,I$ will always mean differentiation at fixed displacement $h$. This convention matters already in the first derivative.
+
+The equation $Z_{QQ}-Z_{kk}=2aZ_Q$ for the rapidity density is due to Ristivojevic \cite{Mom}, see also \cite{Rist}. In our setting it follows by equating $(Y_Q)_k$ and $(Y_k)_Q$ and using $1-c'=2ac$. It holds on both sides of the edge. For the normalized function the first order terms disappear.
+
+\begin{lem}
+With $V=a^2-a'$ as in Section 3 we have
+\[
+ f_{QQ}-2f_{Qh}=Vf,\qquad f(Q,0)=1.
+\]
+If $Q+(h-y)/2>0$ between $0$ and $h$, then
+\[
+ f_Q(Q,h)=-\frac12\int_0^h
+ V\left(Q+\frac{h-y}2\right)
+ f\left(Q+\frac{h-y}2,y\right)\,dy .
+\]
+This holds with the usual oriented integral also for negative $h$.
+\end{lem}
+
+\begin{proof}
+Substitute $Z(k;Q)=d(Q)f(Q,k-Q)$ in the equation for $Z$. Differentiation at fixed $k$ acts on $f$ by $\partial_Q-\partial_h$. The terms in $f_{hh}$ cancel, and $d''/d=a'+a^2$ gives the potential in the statement. Along the path $(Q+(h-y)/2,y)$ the derivative of $f_Q$ is $-Vf/2$. Integrate from $y=0$, where $f_Q$ vanishes.
+\end{proof}
+
+At the initial point of the characteristic we recover the differential identity of Panfil and Ristivojevic \cite{Pan}, in our normalization.
+
+\begin{prop}
+The slope of the normalized density at the moving edge satisfies
+\[
+ \partial_Q f_h(Q,0)=-V(Q)/2,\qquad
+ f_h(Q,0)=-\frac12\int_0^Q V(s)\,ds
+\]
+for every $Q>0$, where $V=a^2-a'$.
+\end{prop}
+
+\begin{proof}
+Differentiate the characteristic formula at $h=0$. The integral equation gives $f_h(Q,0)=Z_k(Q;Q)/d\to0$ as $Q\downarrow0$, which fixes the integration constant.
+\end{proof}
+
+Here and below an estimate for $|h|=o(Q)$ holds along every sequence with $Q\to\infty$ and $|h|/Q\to0$. The distinction between this range and fixed compact intervals is needed for the signs far from the minimum.
+
+\begin{prop}
+There is a positive smooth decreasing profile $H$ such that $f(Q,\cdot)\to H$ with all derivatives on compact intervals. It satisfies
+\[
+ H(0)=1,\qquad H(h)=\int_0^\infty K(h+y)H(-y)\,dy .
+\]
+Writing $T_\infty,I_\infty$ for the successive primitives of $H$ vanishing at zero, we have for $|h|=o(Q)$
+\[
+ Q^2 f_Q=-(3/8+o(1))T,\qquad
+ Q^2 T_Q=-(3/8+o(1))I,\qquad |I_Q|\lesssim |h| I/Q^2.
+\]
+On compact intervals $Q^2 f_Q\to-3T_\infty/8$ in $C^1$, and $Q\partial_Q(Q^2 f_Q)\to0$ uniformly.
+\end{prop}
+
+\begin{proof}
+For $0\leq h\leq Q/2$ the estimates of Section 3 give
+\[
+ f(Q,-h)\asymp\sqrt{1+h},\qquad f(Q,h)\asymp(1+h)^{-1/2}.
+\]
+For the lower bound inside use $Z\geq d$ as well as $Z\geq F$. Thus $|T|\asymp |h|f$ and $I\asymp h^2 f$ on either side. The same comparisons apply to the shifted argument of the characteristic formula for $|h|\leq Q/4$. Since $V=O(Q^{-2})$, integration gives
+\[
+ |f_Q(Q,h)|\lesssim |h| f(Q,h)/Q^2 .
+\]
+This first proves local uniform convergence by integration in $Q$. For each integer $j\geq1$ the bound $|K^{(j)}|\leq C_j K$ in the integral equation gives $|\partial_h^j f|\leq C_j f$. Compactness then gives convergence in every local $C^j$ norm. For the limiting equation change variables $s=Q-y$ in the equation for $Z$. The inhomogeneous term $1/d$ tends to zero, and $f(Q,-y)\lesssim\sqrt{1+y}$ on the entire interval $0\leq y\leq2Q$ by the interior bound. This provides an integrable majorant after multiplication by the kernel.
+
+Next integrate the bound on $\partial_Q\log f$ to get, uniformly between zero and $h$ when $|h|=o(Q)$,
+\[
+ \frac{f(Q+(h-y)/2,y)}{f(Q,y)}=1+O(h^2/Q^2).
+\]
+Since $Q^2V(Q+(h-y)/2)\to3/4$ uniformly there, the characteristic formula gives the first relative estimate. Integrate once and twice, observing that $T$ has constant sign on each side and $I\geq0$. This gives the other 2 estimates, with equality at the origin interpreted by continuity.
+
+For the last assertions write $s=Q+(h-y)/2$. On compact intervals $Q^2V(s)\to3/4$, $Q^3V'(s)\to-3/2$, and $f_Q(s,y)=O(Q^{-2})$. Differentiating the integral in $h$ gives the required boundary term and an integral tending to zero. Applying $Q\partial_Q$ to $Q^2V(s)$ gives a limit of zero by cancellation of $2Q^2V(s)$ and $Q^3V'(s)$. The derivative hitting $f$ gives $O(Q^{-1})$. This proves the claimed uniform limits.
+\end{proof}
+
+We record explicitly the constants in the tails. For $h\to\infty$, $h/Q\to0$, Section 3 gives
+\[
+ f(Q,-h)\sim 2\sqrt{h/\pi},\qquad f(Q,h)\sim1/\sqrt{\pi h}.
+\]
+These equivalents also hold for $H(-h),H(h)$ as $h\to\infty$. Indeed for any sequence of $h$ tending to infinity we can choose $Q$ so large at each point that the relative error in replacing $H$ by $f$ tends to zero and $h/Q\to0$. In particular $T_\infty$ maps the entire real line onto itself.
+
+\section{Integral representations of the edge profile}
+
+The half-line equation of Section 5 is a classical Wiener-Hopf problem. The solution and its use for the 2 dispersions appear in \cite{PM,PM2}, in particular in Appendix C of \cite{PM2}. We derive the representations needed for the signs of its derivatives. It is convenient to keep the atom at the origin in the following measure,
+\[
+ f_0(v)=H(-v),\qquad \mu=\delta_0+1_{(0,\infty)}(v) f_0'(v)\,dv .
+\]
+Thus $\mu([0,v])=f_0(v)$ for $v\geq0$. The measure is positive since $H$ is decreasing. Its mass on $[0,v]$ is $O(\sqrt{1+v})$.
+
+\begin{lem}
+With convolution on the real line we have
+\[
+ -H'(h)=\int_0^\infty K(h+v)\,d\mu(v),\qquad
+ \mu=\delta_0+1_{(0,\infty)}(K*\mu)\,dv.
+\]
+In particular $H$ is strictly decreasing and, for $h\geq0$,
+\[
+ H(h)=\frac{1}{\pi}\int_0^\infty \operatorname{arccot}(h+v)\,d\mu(v),
+\]
+where the inverse cotangent takes values in $(0,\pi)$.
+\end{lem}
+
+\begin{proof}
+Differentiate the half-line equation, replacing the derivative of $K(h+v)$ in $h$ by its derivative in $v$. Integration by parts gives the atom at zero and the integral against $f_0'$. There is no boundary term at infinity by the growth bound. Taking $h=-v$ yields the measure equation by evenness of $K$. Integrating from $h$ to infinity gives the last identity.
+\end{proof}
+
+Define for $v,s>0$
+\[
+ \kappa(v)=\frac12\left(\coth(\pi v)-\frac1{\pi v}\right),\qquad
+ B(s)=\int_0^\infty e^{-sv}\frac{\kappa(v)}v\,dv .
+\]
+We will use $0<\kappa<1/2$, $\kappa'>0$, and the fact that $\kappa(v)/v$ decreases. The first 2 properties follow from the hyperbolic functions and the last from
+\[
+ \frac{\kappa(v)}v=\frac1\pi\sum_{j=1}^\infty\frac1{j^2+v^2}.
+\]
+In particular $\kappa(0)=0$ and $\kappa'(0)=\pi/6$ by continuous extension.
+
+\begin{prop}
+For $s>0$ the 2 Laplace transforms are
+\[
+ \int_0^\infty e^{-sv}H(-v)\,dv=\frac{e^{B(s)}}s,\qquad
+ \int_0^\infty e^{-sv}H(v)\,dv=\frac{e^{-B(s)}}s .
+\]
+In particular the Laplace transform of $\mu$ is $e^{B(s)}$.
+\end{prop}
+
+\begin{proof}
+We give a factorization argument with finite measures before taking a limit. Write $K$ also for the probability measure with density $K$. For $0<\lambda<1$ let
+\[
+ q=\sum_{j\geq1}\frac{\lambda^j}{j}K^{*j},\qquad
+ q_\pm=1_{\{\pm v>0\}}q,\qquad \mu_\lambda=\exp_* q_+ .
+\]
+The exponential uses convolution powers, starting with $\delta_0$. The logarithm series in the algebra of finite measures gives
+\[
+ (\delta_0-\lambda K)*\mu_\lambda=\exp_*(-q_-).
+\]
+Since the right side is supported on the negative half-line including zero, $\mu_\lambda=\delta_0+\lambda\,1_{(0,\infty)}(K*\mu_\lambda)\,dv$. This equation has a unique finite solution by contraction.
+
+Let $\mathcal P\nu$ denote the restriction of $K*\nu$ to the open positive half-line. The series $\sum_{j\geq0}\lambda^j\mathcal P^j\delta_0$ increases to $\mu$. Indeed iteration of the equation for $\mu$ leaves after $m$ terms a positive remainder bounded by $K^{*m}*\mu$. Its density tends to zero locally uniformly. To see this use
+\[
+ K^{*m}(v)=\frac{m}{\pi(m^2+v^2)}.
+\]
+The part up to $2m$ contributes $O(m^{-1/2})$ on compact sets by the bound on $\mu([0,2m])$. The parts on $[2^j m,2^{j+1}m]$, $j\geq1$, contribute $O(2^{-3j/2}m^{-1/2})$ each. This proves the assertion and identifies the limit of $\mu_\lambda$.
+
+Now the Laplace transform of $q_+$ tends to $B(s)$ by the Cauchy density formula and the series for $\kappa(v)/v$. The convolution exponential proves the assertion for $\mu$, hence also for $H(-v)$. To handle the other side reflect the factorization identity on the negative half-line, retaining the atom at zero. Its transform is
+\[
+ 1-\lambda\int_0^\infty e^{-sv}(K*\mu_\lambda)(-v)\,dv
+ =\exp\left(-\int_0^\infty e^{-sv}\,dq_+(v)\right).
+\]
+By monotone convergence the left side tends to $1+\int_0^\infty e^{-sv}H'(v)\,dv$. Integration by parts now yields the second transform.
+\end{proof}
+
+For the numerical work Binet's integral formula, with $z=s/(2\pi)$, gives
+\[
+ B(s)=\log\Gamma(z)-(z-1/2)\log z+z-\tfrac12\log(2\pi).
+\]
+In particular $e^{B(s)}\sim s^{-1/2}$ at zero and tends to one at infinity. We shall also use, for $h>0$,
+\[
+ H(h)=\frac1\pi\int_0^\infty e^{-ht+B(t)}\,\frac{\sin t}{t}\,dt .
+\]
+Indeed $\operatorname{arccot}(w)=\int_0^\infty e^{-wt}\sin(t)\,dt/t$ for $w>0$. Absolute integrability after integration against $\mu$ follows from the 2 bounds just obtained. The oscillating factor here requires some care in proving convexity.
+
+\section{The convexity lemma}
+
+Let $L=T_\infty^{-1}$. In the notation of Pustilnik and Matveev \cite{PM2} the scaled momentum coordinate is $\pi T_\infty/3$. The convexity needed here concerns the derivative of the inverse coordinate. Differentiating $T_\infty(L(t))=t$ 3 times gives
+\[
+ L'''(t)=\frac{3H'(h)^2-H(h)H''(h)}{H(h)^5},\qquad h=L(t).
+\]
+On the inside of the interval the positive measure from Section 6 gives a stronger bound than required. On the outside we shall need the factor 3.
+
+\begin{lem}
+For $v\geq0$ the interior profile satisfies
+\[
+ f_0(v) f_0''(v)\leq\tfrac32 f_0'(v)^2 .
+\]
+Moreover $f_0'(0)=\pi/6$ and $f_0'$ is strictly positive.
+\end{lem}
+
+\begin{proof}
+Put $N(v)=v f_0'(v)$. Differentiating the Laplace transform of $\mu$ and using $-B'(s)=\int_0^\infty e^{-sv}\kappa(v)\,dv$ gives
+\[
+ N(v)=\int_{[0,v]} \kappa(v-w)\,d\mu(w).
+\]
+In particular $N$ is increasing, and the atom at zero gives $f_0'(0)=\kappa'(0)$. For $v>0$ use $u \kappa'(u)\leq \kappa(u)$ to obtain
+\[
+ \begin{split}
+ v^2 f_0''(v)&=v N'(v)-N(v)\\
+ &\leq\int_0^v \kappa'(v-w)N(w)\,dw\leq \kappa(v)N(v).
+ \end{split}
+\]
+In fact in the differentiated integral the factor $v$ splits as $(v-w)+w$. The first part is absorbed by $N(v)$, and the second kills the atom. In the other direction $\kappa(v-w)\geq(1-w/v)\kappa(v)$, and therefore
+\[
+ N(v)\geq \kappa(v)\left(f_0(v)-\frac1v\int_0^v N(w)\,dw\right)
+ \geq \kappa(v)(f_0(v)-N(v)).
+\]
+Combining the 2 bounds gives $v^2 f_0 f_0''\leq(1+\kappa(v))N^2$. Divide by $v^2$ and use continuity at zero. Strict positivity of $f_0'$ follows from the kernel formula.
+\end{proof}
+
+The limiting slope also occurs in Appendix C of Pustilnik and Matveev \cite{PM2}. The first $2$ derivatives at zero agree with Panfil and Ristivojevic \cite{Pan}. We can use the slope to evaluate 2 integrals on the finite-interval side.
+
+\begin{prop}
+For $a=d'/d$ and $V=a^2-a'$ we have
+\[
+ \int_0^\infty V(Q)\,dQ=\frac\pi3,\qquad
+ \int_0^\infty \left(\frac{d'(Q)}{d(Q)}\right)^2\,dQ
+ =\frac\pi3-\frac2\pi ,
+\]
+where both integrals converge absolutely.
+\end{prop}
+
+\begin{proof}
+Use Proposition 5.2 and $f_h(Q,0)\to H'(0)=-\pi/6$ for the first equality. Integrating $V=a^2-a'$ gives the second, since $a(0)=2/\pi$ by the resolvent formula and $a(\infty)=0$ by Section 3.
+\end{proof}
+
+On the exterior we first restrict the sine integral to $0<t<\pi$. A logarithmic concavity argument gives a strict moment inequality on this interval. A separate estimate will show that restoring the tail preserves it.
+
+\begin{lem}
+Fix $h>0$ and put
+\[
+ A_j=\frac1\pi\int_0^\pi t^{j-1}e^{-ht+B(t)}\sin(t)\,dt
+ \qquad (j=0,1,2).
+\]
+Then $A_0 A_2<3A_1^2$.
+\end{lem}
+
+\begin{proof}
+The function $\omega(t)=e^{-ht+B(t)}\sin(t)/\sqrt t$ is strictly log concave on $(0,\pi)$. Indeed
+\[
+ B''(t)=\int_0^\infty v e^{-tv} \kappa(v)\,dv<\frac1{2t^2},\qquad
+ (\log\omega)''=B''(t)-\frac1{\sin^2 t}+\frac1{2t^2}<0 .
+\]
+Give $(0,\pi)$ the probability density $t^{1/2}\omega(t)/(\pi A_1)$. The covariance of $t$ with the strictly decreasing function $(\log\omega)'$ is strictly negative, by taking 2 independent copies and multiplying the differences. Writing $E_h$ for expectation, integration by parts gives
+\[
+ E_h(t)=A_2/A_1,\quad E_h((\log\omega)')=-A_0/(2A_1),\quad
+ E_h(t(\log\omega)')=-3/2 .
+\]
+The boundary terms vanish since $\omega$ is bounded at zero and vanishes at $\pi$. The covariance inequality is exactly the desired one.
+\end{proof}
+
+To put back the remaining half-periods it is useful to go back to the inverse cotangent representation. The same measure describes all 3 derivatives.
+
+\begin{thm}
+On the entire real line one has $H H''<3(H')^2$. Consequently $L'''>0$ and
+\[
+ J(t)=L'(t)+L'(-t)
+\]
+is an even function with $J''>0$ everywhere.
+\end{thm}
+
+\begin{proof}
+The interior lemma takes care of $h\leq0$. For $h>0$ put $M_j=(-1)^j H^{(j)}(h)$ and $D_j=A_j-M_j$, $0\leq j\leq2$. With $z=h+v$ the kernel formula gives
+\[
+ M_1=\frac1\pi\int\frac{d\mu(v)}{1+z^2},\qquad
+ M_2=\frac1\pi\int\frac{2z\,d\mu(v)}{(1+z^2)^2}.
+\]
+Thus $0<M_2\leq M_1$. Also $D_0\geq0$, since the successive half-periods of the sine integral after $\pi$ alternate starting with a negative term, with decreasing absolute values. For the other 2 tails, integrating $e^{-zt}\sin(t)$ from $\pi$ to infinity and differentiating in $z$ gives
+\[
+ D_1=\frac1\pi\int\frac{e^{-\pi z}}{1+z^2}\,d\mu(v),\qquad
+ D_2=\pi D_1+\frac1\pi\int\frac{2z e^{-\pi z}}{(1+z^2)^2}\,d\mu(v).
+\]
+In particular $0<D_1\leq M_1$ and $D_2\geq\pi D_1$.
+
+Suppose $M_0M_2\geq3M_1^2$. Then $M_0\geq3M_1$, whence
+\[
+ A_0A_2\geq M_0(M_2+\pi D_1)
+ \geq3M_1^2+3\pi M_1 D_1>3(M_1+D_1)^2 .
+\]
+The strict inequality uses $\pi>3$ and $D_1\leq M_1$. This contradicts the preceding lemma. The inverse function formula now gives both conclusions.
+\end{proof}
+
+The coefficient $3$ in the theorem is optimal. Indeed for $j=0,1,2$ the sine representation gives
+\[
+ (-1)^jH^{(j)}(h)\sim\frac{\Gamma(j+1/2)}{\pi h^{j+1/2}}\qquad(h\to\infty).
+\]
+To see this put $t=v/h$ in the integral. The factor $t^{1/2}e^{B(t)}\sin(t)/t$ is bounded on the positive axis and tends to $1$ at zero, so dominated convergence applies. Hence $HH''/(H')^2\to3$. At the edge the ratio is $1/2$. In fact $B(s)=\pi/(6s)+O(s^{-3})$ at infinity, so comparison of $e^{-B(s)}/s$ with the transform of the Taylor expansion of $H$ gives $H''(0)=\pi^2/72$.
+
+\section{The small momentum minimum}
+
+We can now formulate the limiting minimization problem with no reference to microscopic parameters. Define for $t>0$
+\[
+ D(t)=I_\infty(L(t))+I_\infty(L(-t))=\int_0^t zJ(z)\,dz,
+ \qquad \Phi(t)=\frac{3}{4\pi^{2/3}}\,\frac{D(t)}{t^{7/3}} .
+\]
+The integral follows by differentiation, since $T_\infty(L(\pm t))=\pm t$. The exponent $7/3$ will come from the normalization by $p^2$ and the change of scale from $\gamma$ to $t$.
+
+\begin{prop}
+There is a unique $t_*>0$ satisfying
+\[
+ B_*(t_*)=0,\qquad B_*(t)=t^2 J(t)-\frac73D(t).
+\]
+The function $\Phi$ decreases up to $t_*$ and increases thereafter, with $\Phi''(t_*)>0$.
+\end{prop}
+
+\begin{proof}
+At zero $J(0)=2$ and $D(t)\sim t^2$. At infinity the equivalents for $H$ give $L(t)\sim\pi t^2/4$ and $|L(-t)|\asymp t^{2/3}$. Using $L'=1/H(L)$ yields $J(t)\sim\pi t/2$ and $D(t)\sim\pi t^3/6$. Thus $\Phi$ diverges at both ends and $B_*$ is negative near zero and positive near infinity. Its sign is that of $\Phi'$.
+
+The decisive observation is
+\[
+ B_*'(t)/t=tJ'(t)-J(t)/3,\qquad
+ \frac{d}{dt}\big(tJ'(t)-J(t)/3\big)=tJ''(t)+2J'(t)/3>0 .
+\]
+Here $J'(0)=0$ and $J''>0$ by Section 7. Hence $B_*'/t$ starts negative and changes sign just once, since $B_*$ eventually becomes positive. Thus $B_*$ has exactly one positive zero and crosses there with strictly positive derivative. This proves the assertion.
+\end{proof}
+
+We can now translate this result into the original crossover variables.
+
+\begin{cor}
+For the limiting functions $e_\pm(s)$ of Pustilnik and Matveev \cite{PM2} the quotient
+\[
+ \frac{e_+(s)-e_-(s)}{s^{7/3}}
+\]
+has a unique critical point on $s>0$. It is a nondegenerate minimum at $s_*=\pi t_*/3$ for both the Lieb-Liniger and the quantum Toda crossover functions.
+\end{cor}
+
+\begin{proof}
+In the Lieb-Liniger case the parametrization in equations (4.16), (4.17) and (4.21) of \cite{PM2} gives $s=\pi t/3$ and $e_+(s)-e_-(s)=2\pi^2D(t)/9$. Thus the quotient is a positive multiple of $\Phi(t)$. By equation (4.29) of \cite{PM2} the passage to the Toda functions interchanges the 2 signs and negates both functions, preserving the difference.
+\end{proof}
+
+This common minimum concerns the limiting functions. For the finite Lieb-Liniger interval we must show how the stationarity condition approaches $B_*(t)=0$. Uniform convergence of the values of the objective would only locate minimizers. For uniqueness we need control of one more derivative at the crossing.
+
+Write
+\[
+ t=\frac{p}{d}=\frac{xn}{d},\qquad h_\pm=k_\pm-Q,\qquad
+ T(Q,h_\pm)=\pm t .
+\]
+In the next formulas a sum over the 2 signs means evaluation at $h_+$ and $h_-$, with the same $Q$ in both terms. In particular partial derivatives inside the sum are taken before evaluation.
+
+\begin{lem}
+In the moving coordinate one has the exact formulas
+\[
+ \frac{p^2 W}{d}=\sum_\pm (A I-c I_Q),\qquad
+ \frac Sd=\sum_\pm\left\{
+ \frac{(AT-cT_Q)^2}{f}-2A I+2c I_Q-2c^2 T_Q\right\}.
+\]
+As $Q\to\infty$ with $p=o(Q)$ the second formula becomes
+\[
+ \frac Sd=\frac9{16}\sum_\pm\left(\frac{t^2}{f}-\frac73 I\right)
+             +o\left(\sum_\pm I\right).
+\]
+The error estimate holds also when $t$ tends to zero or to infinity in this range.
+\end{lem}
+
+\begin{proof}
+Differentiate $P(Q+h;Q)=dT(Q,h)$ at fixed $h$ and use $P_Q=(P-Y)/c$ at fixed $k$. With $G=Y-cZ$ we find
+\[
+ G/d=AT-cT_Q,\qquad (E-cP)/d=A I-c I_Q .
+\]
+The second equation is the integral of the first from zero to $h$. The terms $cP$ cancel between the 2 signs. For $S$ use $Z(U^2-c^2)=G^2/Z+2cG$. In $2cG-2cP$ the multiple of $T$ cancels on summing, leaving the term $-2c^2 T_Q$ after division by $d$.
+
+Since $Z\geq1$ we have $|h_\pm|\leq p=o(Q)$. Apply Section 5 with $A\to3/4$, $c/Q\to1/2$. We have $cT_Q=o(|T|)$, $cI_Q=o(I)$ and $-2c^2T_Q=(3/16+o(1))I$. Also $T^2/f\asymp I$ at each endpoint. The coefficient of $I$ is thus $-3/2+3/16=-21/16$, giving the formula.
+\end{proof}
+
+The $T_Q$ term with a factor $c^2$ is worth noting. Although $f$ converges to a fixed profile, omitting this derivative before taking the limit would change the equation for the minimum.
+
+\begin{prop}
+As $x\downarrow0$, parameterize the large $Q$ part of the curve at fixed $x$ by $t=xn/d$. On every compact subinterval of $0<t<\infty$ one has
+\[
+ \frac{\gamma}{x^{4/3}}\longrightarrow
+       \frac1{\pi^{2/3} t^{4/3}},\qquad
+ \frac{W}{x^{1/3}}\longrightarrow\Phi(t),\qquad
+ \frac Sd\longrightarrow\frac9{16} B_*(t).
+\]
+All 3 limits are uniform there, and the last holds in $C^1$ with respect to $t$ along these curves.
+\end{prop}
+
+\begin{proof}
+For large $Q$ we have
+\[
+ \frac Q t\frac{dt}{dQ}=Q(1/c-a)\longrightarrow3/2 .
+\]
+Thus $n/d$ is eventually strictly increasing and unbounded. For small $x$ the parameterization on the indicated compact interval exists and $Q\to\infty$ uniformly. Since $d\sim\sqrt\pi\,\gamma^{-1/4}$, we have $t\sim x/(\sqrt\pi\,\gamma^{3/4})$, proving the first limit. In particular $p=td=O(\sqrt Q)$.
+
+The endpoints $h_\pm$ converge uniformly to $L(\pm t)$ by local convergence of $T$ and positivity of $H$. The formula for $W$ gives
+\[
+ W=\frac1{dt^2}\sum_\pm(A I-c I_Q),\qquad
+ d\,x^{1/3}\longrightarrow\pi^{2/3}t^{1/3}.
+\]
+This proves the second limit. The lemma gives the third, using $1/H(L(\pm t))=L'(\pm t)$.
+
+To verify the derivative assertion return to the exact formula. Regard $S/d$ first as a function $F_1(Q,t)$ of independent variables by solving $T(Q,h_\pm)=\pm t$. At fixed $Q$ one has $\partial_t h_\pm=\pm1/f(Q,h_\pm)$, while at fixed $t$ one has $\partial_Q h_\pm=-T_Q/f$. The coefficients in the exact formula can be written using only
+\[
+ A,\quad c/Q,\quad Q^{-1},\quad f,\quad T,\quad I,\quad Q^2T_Q,\quad Q^2I_Q .
+\]
+For example $c^2 T_Q=(c/Q)^2 Q^2T_Q$ and $c I_Q=(c/Q)Q^{-1}Q^2 I_Q$. At fixed $h$ on compact intervals each converges with its first $h$ derivative, and applying $Q\partial_Q$ to each gives a limit of zero. For the last 2 entries this follows by integrating the corresponding assertions for $Q^2 f_Q$ in Section 5. The denominators $f$ stay bounded away from zero. The chain rule thus gives $\partial_t F_1\to9B_*'/16$ and $Q\partial_Q F_1\to0$ uniformly. Along the fixed $x$ curve the additional derivative is $(Q\partial_Q F_1)/(Q\,dt/dQ)$, which tends uniformly to zero as well.
+\end{proof}
+
+We have now obtained all the ingredients for the minimum itself. This step uses only the analytic estimates of the preceding sections.
+
+\begin{thm}
+For all sufficiently small $x>0$ there is exactly one global minimizer $\gamma_*(x)$. It is nondegenerate and
+\[
+ \gamma_*(x)\sim(\pi t_*^2)^{-2/3}x^{4/3},\qquad
+ W_*(x)\sim \Phi(t_*)x^{1/3}.
+\]
+The 2 constants depend only on the normalized half-line profile.
+\end{thm}
+
+\begin{proof}
+Section 4 puts every global minimum in a fixed compact subinterval of $0<t<\infty$ for all sufficiently small $x$. Every limit point solves $B_*(t)=0$ by stationarity and the last proposition. Hence every such minimum approaches $t_*$. Choose a closed neighborhood of $t_*$ on which $B_*'>0$. By $C^1$ convergence, $S/d$ has strictly positive derivative there for small $x$. This gives at most one zero in the neighborhood. Existence was proved in Section 3.
+
+Since $dt/dQ>0$, $d\gamma/dQ<0$ and $S=-p^2\gamma W_\gamma$, the crossing gives $W_{\gamma\gamma}>0$ at the minimum. The equivalents follow from the first 2 limits of the proposition.
+\end{proof}
+
+One can say a little more about the curve of minima. In general an equivalent need not survive differentiation. Here the control of the 2 independent variables $Q,t$ also gives the limiting slopes on logarithmic axes.
+
+\begin{cor}
+For small positive $x$ the minimizing coupling and the minimum are real analytic and satisfy
+\[
+ \lim_{x\downarrow0}\frac{d\log\gamma_*}{d\log x}=\frac43,\qquad
+ \lim_{x\downarrow0}\frac{d\log W_*}{d\log x}=\frac13 .
+\]
+In particular both functions are strictly increasing near zero.
+\end{cor}
+
+\begin{proof}
+For large $Q$ the equation $F_1(Q,t)=0$ defines a unique real analytic solution $t=\tau(Q)$ in a fixed small neighborhood of $t_*$. Indeed the endpoint signs persist there and $\partial_t F_1$ stays bounded below by a positive constant. The derivative estimates in the preceding proof of convergence yield
+\[
+ Q\tau'(Q)=-Q\,\partial_Q F_1/\partial_t F_1\longrightarrow0 .
+\]
+The curve $x=\tau(Q)d/n$ therefore has logarithmic derivative in $Q$ tending to $-3/2$, while that of $\gamma=1/n$ tends to $-2$. Inverting the first curve and using the uniqueness just proved gives the first assertion.
+
+At a minimum $W_\gamma=0$, so $d\log W_*/d\log x$ is simply the partial logarithmic derivative in $x$ at fixed $Q$. This is $t\partial_t\log(dW)$ with $Q$ fixed. The formula for $W$ in Lemma 8.3 gives $dW\to3D(t)/(4t^2)$ with its first $t$ derivative locally uniformly, since $\partial_t h_\pm=\pm1/f$ and $cT_Q\to0$. Hence the limiting derivative is
+\[
+ \frac{t_*^2 J(t_*)}{D(t_*)}-2=\frac73-2=\frac13 .
+\]
+This also proves the asserted strict increase.
+\end{proof}
+
+\section{The second term}
+
+We now determine the first correction to both equivalents. The finite interval enters twice, through the shape of the profile and through the conversion from $p/d$ to the scaled coupling. These contributions have the same order. Put
+\[
+ z=\gamma/x^{4/3},\qquad \varepsilon=\sqrt\gamma=x^{2/3}\sqrt z,\qquad
+ t=\pi^{-1/2}z^{-3/4},\qquad \tau=p/d .
+\]
+Thus $t$ in this section denotes the limiting value of $\tau$ at fixed $z$. Let $I_3$ be the primitive of $I_\infty$ vanishing at $0$. With $h_\sigma^0=L(\sigma t)$ for $\sigma=\pm1$ put
+\[
+ D_3(t)=\sum_\sigma I_3(h_\sigma^0),\qquad
+ X(t)=\sum_\sigma\frac{\sigma t I_\infty(h_\sigma^0)}{H(h_\sigma^0)} .
+\]
+The integrals defining $I_3$ are oriented. In particular its interior contribution to $D_3$ is negative.
+
+\begin{prop}
+As $x\downarrow0$, locally in $C^1$ for $0<z<\infty$, we have
+\[
+ x^{-1/3}W(x,x^{4/3}z)=\Phi_0(z)+x^{2/3}\Phi_1(z)+o(x^{2/3}),
+\]
+where $\Phi_0(z)=\Phi(t)$ and
+\[
+ \Phi_1(z)=\frac{1}{\pi t^3}
+ \left(\frac{5D(t)-3t^2J(t)}{32\pi}+
+             \frac{15D_3(t)-9X(t)}{64}\right).
+\]
+Here the derivatives with respect to $z$ are taken at fixed $x$.
+\end{prop}
+
+\begin{proof}
+The differentiated weak coupling expansion in Section 6 of \cite{AL} gives in the units of Section 1
+\[
+ c^2=\gamma^{-1}\left(1-\frac{\varepsilon}{2\pi}+o(\varepsilon)\right)
+\]
+with the same order of the remainder after logarithmic differentiation, including twice. This part of \cite{AL} is analytic. Since $A=(1-\gamma\partial_\gamma\log c)/2$ and $d^2=\pi/(\gamma c)$, we get
+\[
+ A=\frac34+\frac{\varepsilon}{16\pi}+o(\varepsilon),\quad
+ d=\sqrt\pi\,\gamma^{-1/4}\left(1+\frac{\varepsilon}{8\pi}+o(\varepsilon)\right),\quad
+ \tau=t\left(1-\frac{\varepsilon}{8\pi}+o(\varepsilon)\right).
+\]
+
+By Section 5, integration from $Q$ to infinity gives $f=H+3T_\infty/(8Q)+o(1/Q)$ on compact $h$ intervals. Since $Q^{-1}\sim\varepsilon/2$, we obtain
+\[
+ \begin{aligned}
+ f&=H+3\varepsilon T_\infty/16+o(\varepsilon),&
+ T&=T_\infty+3\varepsilon I_\infty/16+o(\varepsilon),\\
+ I&=I_\infty+3\varepsilon I_3/16+o(\varepsilon),&
+ c I_Q&=-3\varepsilon I_3/32+o(\varepsilon).
+ \end{aligned}
+\]
+All these estimates hold with first derivatives in $z,h$. Indeed $z\partial_z=-c\partial_Q$ at fixed $x,h$. For the first 3 expansions apply $Q^2 f_Q\to-3T_\infty/8$ in $C^1$ in $h$ and integrate in $h$ as needed. For the last write $c I_Q=(c/Q)Q^{-1}(Q^2I_Q)$. We have $Q\partial_Q(Q^2I_Q)\to0$ by Section 5 and $Q\partial_Q(c/Q)\to0$ by Section 3.
+
+Solving $T(Q,h_\sigma)=\sigma\tau$ gives
+\[
+ h_\sigma=h_\sigma^0-\frac{\varepsilon}{H(h_\sigma^0)}
+ \left(\frac{\sigma t}{8\pi}+\frac3{16}I_\infty(h_\sigma^0)\right)+o(\varepsilon).
+\]
+This holds in $C^1$ by implicit differentiation since $f$ stays bounded away from zero there. Using $I_\infty'(h_\sigma^0)=\sigma t$ we find
+\[
+ \sum_\sigma I(Q,h_\sigma)=D+\varepsilon
+ \left(\frac{3D_3}{16}-\frac{t^2J}{8\pi}-\frac{3X}{16}\right)+o(\varepsilon).
+\]
+It remains to multiply the sum of $AI-cI_Q$ in Lemma 8.3 by
+\[
+ \frac1{x^{1/3}d\tau^2}=
+ \frac{z^{1/4}}{\sqrt\pi\,t^2}\left(1+\frac{\varepsilon}{8\pi}+o(\varepsilon)\right).
+\]
+The coefficient of $D_3$ in the first correction is $9/64+3/32=15/64$. Using $z^{3/4}=1/(\sqrt\pi\,t)$ gives the formula.
+\end{proof}
+
+The derivative estimate is needed for the location of the minimum. Its value alone would follow from the expansion without derivatives.
+
+\begin{thm}
+With $C_\gamma=(\pi t_*^2)^{-2/3}$ and $C_W=\Phi(t_*)$, put
+\[
+ B_\gamma=\frac{\Phi_1'(C_\gamma)}{\Phi_0''(C_\gamma)},\qquad
+ B_W=-\Phi_1(C_\gamma).
+\]
+Then the minimizing coupling and the minimum satisfy
+\[
+ \gamma_*(x)=C_\gamma x^{4/3}-B_\gamma x^2+o(x^2),\qquad
+ W_*(x)=C_Wx^{1/3}-B_Wx+o(x)
+\]
+as $x$ decreases to zero.
+\end{thm}
+
+\begin{proof}
+By Section 8, $z_*=\gamma_*(x)/x^{4/3}\to C_\gamma$, with $\Phi_0'(C_\gamma)=0$ and $\Phi_0''(C_\gamma)>0$. Differentiating the expansion at $z_*$ gives
+\[
+ 0=\Phi_0'(z_*)+x^{2/3}\Phi_1'(z_*)+o(x^{2/3}).
+\]
+The mean value theorem gives $z_*-C_\gamma=-B_\gamma x^{2/3}+o(x^{2/3})$. In the value of the objective the displacement contributes only $O(x^{4/3})$ to $\Phi_0$, giving the second assertion.
+\end{proof}
+
+\section{The effective mass}
+
+The computer-assisted Theorem A of \cite{AL} gives $c''<0$ since $c\,d/dQ=d/d\log n$. Thus $c'$ decreases to $1/2$ by Section 3, so $m/m_*=(1+c')/(2d)$ decreases with $Q$ and exceeds $3/(4d)$. We give an analytic proof of monotonicity below.
+
+Translate the rapidity interval to $[0,\ell]$, where $\ell=2Q$, and put
+\[
+ r(\ell)=R(Q,-Q),\qquad M(\ell)=2c(Q),\qquad d=Z(Q;Q).
+\]
+In this section primes on functions of $\ell$ denote differentiation in $\ell$. By Section 2 we have $d'/d=r$, $M'=1-2rM$ and $0<M\leq\ell$. In particular
+\[
+ W(0,\gamma)=\frac{1-rM}{d},\qquad
+ \frac{d}{d\ell} W(0,\gamma)=-\frac rd
+ \left[2-M\left(3r-\frac{r'}r\right)\right].
+\]
+The term $r'/r$ is the main difficulty. We will control it by comparing the resolvent at different interval lengths.
+
+\begin{lem}
+For $\ell\geq3/2$ the function $\ell r(\ell)$ is increasing and
+\[
+ \frac18<\ell r(\ell)\leq\frac12 .
+\]
+In particular $r'/r\geq-1/\ell$ in this range.
+\end{lem}
+
+\begin{proof}
+We use the factorization in Sections 3 and 4 of \cite{AL}. We recall the ingredients and give the improved real variable estimate which allows us to start at $3/2$ instead of $50$. For $1/2\leq\nu<1$ put
+\[
+ \psi_\nu(v)=\frac1\pi\sum_{j\geq1}\frac{\nu^j}{j^2+v^2},\qquad
+ A_{\nu,\pm}(\xi)=\exp\left(-\int_0^\infty \psi_\nu(v)e^{\pm iv\xi}\,dv\right).
+\]
+Write $\phi_\nu(s)$ for the inverse Fourier transform of $A_{\nu,-}/A_{\nu,+}$ at $s>0$, with inverse phase $e^{-is\xi}$. The atom at zero plays no role here. Omit $\nu$ for the limit as $\nu\uparrow1$. We claim that
+\[
+ |\phi_\nu(s)|\lesssim 1/s,\qquad
+ 0<\pi s\phi(s)<1,\qquad (s\phi(s))'>0
+ \qquad(s\geq3/2).
+\]
+
+In the contour deformation of Lemma 3.2 of \cite{AL} take the segment down to $-5i$ and the rays $\zeta=\pm v-i(5+v)$, $v\geq0$. The deformation is valid since $5<2\pi$. On the rays the quotient continues as $A_{\nu,-}(\zeta)^2/(1-\nu e^{\mp\zeta})$. The numerator has modulus at most $1$ by the Poisson formula. The reciprocal denominator has modulus below $2.2$, using $|\sin(5+v)|$ as a lower bound for the denominator up to $v=0.65$ and $1-e^{-0.65}$ thereafter. The 2 constant terms on the rays cancel as in \cite{AL}. The segment weight
+\[
+ A_{\nu,-}(-iu)^2\frac{\nu\sin u}{|1-\nu e^{iu}|^2}
+\]
+is uniformly bounded near zero as in that lemma and on the rest by compactness. This proves the first bound and permits passage to the limit. We obtain
+\[
+ \pi\phi(s)=\int_0^5 e^{-su}w(u)\,du+\eta(s),\qquad
+ w(u)=\tfrac12 e^{-2B(u)}\cot(u/2),
+\]
+where $B$ is the function of Section 6, since $\psi_1(v)=\kappa(v)/v$. Integrating on the rays, with $|\zeta|\leq5+\sqrt2 v$ for the derivative, gives
+\[
+ |\eta(s)|\leq 3.12\,e^{-5s}/s,\qquad
+ |\eta'(s)|\leq 3.12(5s+\sqrt2)e^{-5s}/s^2.
+\]
+
+Write $w(u)=b(u)(u/2)\cot(u/2)$ with $b(u)=e^{-2B(u)}/u$. Then $b(0+)=1$ and $b$ decreases because $-2B'(u)<1/u$ by Section 6. The partial fractions of the cotangent give $((u/2)\cot(u/2))'\leq-u/6$ on $(0,\pi)$. On $(\pi,5)$ use the original product for $w$, in which the first factor increases and the cotangent is negative and decreasing. Thus $w$ decreases from $1$ to a value above $-0.7$. On $(0,2)$ we have
+\[
+ b(u)\geq b(2)\geq e^{-\pi/6}/2>0.29,\qquad
+ w(u)>0.29\cdot0.64,\qquad -w'(u)\geq0.29u/6 ,
+\]
+using $\psi_1\leq\pi/6$ and $\cot 1>0.64$. Consequently
+\[
+ \pi s\phi(s)\geq0.29\cdot0.64(1-e^{-2s})-0.7e^{-\pi s}-3.12e^{-5s}>0 .
+\]
+Integration by parts in $s\int_0^5 e^{-su}w(u)\,du$ gives the boundary term $1-e^{-5s}w(5)$ and the integral of $e^{-su}w'(u)$. Differentiating and retaining the gain on $(0,2)$ gives
+\[
+ \pi s^3(s\phi(s))'\geq
+ \frac{0.29}6(2-17e^{-3})-
+ s^2 e^{-5s}\big[3.5s+3.12(1+5s+\sqrt2)\big]>0.
+\]
+Indeed the first term exceeds $0.055$ and the subtracted term decreases from less than $0.046$. Since $\pi s\phi(s)\to1$, the claim follows.
+
+Now put $G_\ell(x,y)=\phi(\ell+x+y)$ on the positive half-line. The real variable argument of Proposition 4.1 of \cite{AL} gives
+\[
+ b_0(0)=-r(\ell),\qquad b_0=-G_\ell(\cdot,0)+G_\ell^2 b_0,\qquad
+ b_0(x)=O_\ell((1+x)^{-1/2}).
+\]
+Indeed the only restriction on $\ell$ in that argument comes from passing to the limit in the 2 half-line equations, for which the bound on $\phi_\nu$ gives the integrable majorant $C_\ell(1+y)^{-1/2}/(\ell+x+y)$. The kernel $G_\ell$ is positive and bounded by $1/(\pi(\ell+x+y))$. By Lemma 4.2 of \cite{AL} the iterated remainder at zero tends to zero and the odd powers of the majorant sum there to $1/(2\ell)$. We conclude that
+\[
+ r(\ell)=\sum_{j\geq0}G_\ell^{2j+1}(0,0)\leq\frac1{2\ell}.
+\]
+After multiplication by $\ell$ and scaling each integration variable by $\ell$, every factor becomes $\ell\phi(\ell u)$ for some $u\geq1$ independent of $\ell$. Each increases with $\ell$. Finally $(3/2)r(3/2)\geq(3/2)K(3/2)>1/8$ by the Neumann series.
+\end{proof}
+
+We finish the argument with elementary estimates on the shorter intervals. They also give the initial value for a comparison on the remaining half-line.
+
+\begin{thm}
+The effective mass ratio $W(0,\gamma)=m/m_*$ has strictly positive derivative on $(0,\infty)$ and increases from $0$ to $1$.
+\end{thm}
+
+\begin{proof}
+Let $\ell\leq3/2$. Write $\beta=2\arctan(\ell/2)/\pi$, $\alpha=\arctan(\ell)/\pi$ for the largest and smallest row integrals of the kernel on $[0,\ell]$. Denote the translated resolvent by $R_\ell$. Differentiating $r=R_\ell(0,\ell)$ gives
+\[
+ r'=rR_\ell(\ell,\ell)+\partial_2 R_\ell(0,\ell)\geq (1/\pi-1)r .
+\]
+Indeed the first term comes from the moving endpoint, and the second is at least $-r$ by $K'\geq-K$ applied to the last factor of each Neumann term. The resolvent kernel is bounded by $1/(\pi(1-\beta))$. One substitution in its equation gives
+\[
+ r\leq K(\ell)+\frac{\alpha}{\pi(1-\beta)}<K(\ell)+0.17 .
+\]
+Thus $\ell r<0.16+0.17\ell<1/2$ and $M$ increases. At $\ell=3/2$ we have $d\geq1/(1-\alpha)$ by the minimum row integral. Integrating the equation for $Z$ and using $Z\leq1/(1-\beta)$ gives
+\[
+ \frac M\ell=\frac{\int_{-Q}^Q Z}{\ell d^2}
+ \leq (1-\alpha)^2\left(1+\frac{2\alpha-\log(1+\ell^2)/(\pi\ell)}{1-\beta}\right)<0.78 .
+\]
+For $\ell\leq1$ we use $M\leq\ell$, so $Mr\leq\ell r<0.16+0.17\ell$ and $M(3r-r'/r)<3(0.16+0.17)+0.69<2$. For $1\leq\ell\leq3/2$ use $r<0.33$ and $M<1.17$ to get the upper bound $1.17(3\cdot0.33+0.69)<2$.
+
+For $\ell\geq3/2$ the lemma gives $M'=1-2rM<1-M/(4\ell)$. Hence $M<4\ell/5$ by comparison with the solution $4\ell/5$, and
+\[
+ M(3r-r'/r)\leq M(3/2+1)/\ell<2 .
+\]
+This proves the required strict sign since $\gamma$ decreases with $\ell$. The endpoint limits follow from Sections 2 and 3.
+\end{proof}
+
+These estimates also compare the sound speed with the endpoint of the rapidity interval at every coupling.
+
+\begin{cor}
+For every $Q>0$, in the units of Section 1, we have
+\[
+ \frac Q2<c<Q,\qquad
+ \frac{3}{5d}<\frac{m}{m_*}<\frac1d .
+\]
+Both constants in the bounds on $c/Q$ are optimal.
+\end{cor}
+
+\begin{proof}
+We have $2\ell r\leq1$ everywhere, with strict inequality for short intervals. Hence
+\[
+ (\ell M)'=\ell+(1-2\ell r)M\geq\ell .
+\]
+Integrating from zero gives $M>\ell/2$. Also $M'<1$, so $M<\ell$. The limits of $c/Q$ at infinity and zero are $1/2$ and $1$ by Section 3.
+
+For the other bounds recall that $d\,m/m_*=1-rM$. For $\ell\leq1$ we have $rM<0.33$, and for $1\leq\ell\leq3/2$ we have $rM<0.33\cdot1.17<2/5$. For $\ell\geq3/2$ use $r\leq1/(2\ell)$ and $M<4\ell/5$ to conclude.
+\end{proof}
+
+\section{Excluding other stationary points}
+
+It remains possible in principle for the graph to have additional oscillations at heights far above its minimum. We return to $t=p/d$ as in Section 8. We deal first with weak coupling and then use Section 10 to handle bounded $Q$.
+
+\begin{lem}
+Suppose $x\to0$, $Q\to\infty$ and $p=o(Q)$. If $t\to0$ then $S/d\sim-3t^2/16$. If $t\to\infty$ then $S/d\sim t h_+/4$. In particular no stationary sequence in this range can escape through either end of the $t$ axis.
+\end{lem}
+
+\begin{proof}
+For $t\to0$ one has $h_\pm\sim\pm t$, $f(Q,h_\pm)\to1$ and $I(Q,h_\pm)\sim t^2/2$. The formula for $S/d$ in Section 8 gives the first assertion. For $t\to\infty$ both $|h_\pm|$ tend to infinity and are $o(Q)$. The equivalents at the end of Section 5 yield
+\[
+ h_+\sim\pi t^2/4,\quad |h_-|\asymp t^{2/3},\quad
+ \frac{t^2}{f(Q,h_+)}\sim2h_+t,\quad I(Q,h_+)\sim\frac23h_+t .
+\]
+For instance, integrate the exterior equivalent after putting $y=h_+v$. The normalized integrand is dominated by a constant times $v^{-1/2}$ on $(0,1)$, both for the first primitive and for the second with the additional factor $1-v$. The interior comparison gives contributions of order $t|h_-|=o(th_+)$. The coefficient on the exterior is $(9/16)(2-14/9)=1/4$.
+\end{proof}
+
+When $p$ reaches order $Q$ the exterior endpoint leaves the edge region. The interior endpoint stays close to the edge on the scale of $Q$ and the 2 terms in $S$ are of opposite signs.
+
+\begin{lem}
+Suppose $x\to0$, $Q\to\infty$ and $p/Q\to r\in(0,\infty]$. Then
+\[
+ \frac S{Qp}\longrightarrow\frac14\left(1-\frac1{\sqrt{1+r^2}}\right),
+\]
+where the second term is zero at infinity. In particular the limit is strictly positive.
+\end{lem}
+
+\begin{proof}
+Since $p=o(Q^2)$, the semicircle lower bound gives $|h_-|=o(Q)$. The single-endpoint formulas for $G$ and $E-cP$ in Section 8 give
+\[
+ G(k_-)=-(3/4+o(1))p,\qquad E(k_-)=-cp+o(Qp).
+\]
+Indeed $d I=O(p|h_-|)$ and the differentiated terms have the bounds of Section 5. Also $G(k_-)^2/Z(k_-)=O(p|h_-|)$. Hence $\mathcal D(k_-)/(Qp)\to1/4$ by expanding $2cG+G^2/Z-2E$. For $r=\infty$ the exterior contribution is $O(Q^2)$ by Section 3, which settles that case.
+
+For finite $r>0$ first take fixed $z>1$ and put $w=\sqrt{z^2-1}$. On substitution of the interior estimates in the 2 integral equations,
+\[
+ Z(Qz)\longrightarrow\frac z w,\qquad
+ \frac{Y(Qz)}Q\longrightarrow\frac{2z^2-1}{2w}.
+\]
+In detail the integral terms converge to the integrals of $\sqrt{1-v^2}$ and $v\sqrt{1-v^2}/2$ against $dv/(\pi(z-v)^2)$ on $[-1,1]$. Differentiating the semicircle transform evaluates them. Convergence is locally uniform for $z>1$. Down to $z=1$ the exterior bound on $Z$ and $|Y-k|\leq Q(Z-1)$ give a common integrable majorant on bounded intervals, of order $1+(z-1)^{-1/2}$. Thus
+\[
+ P(Qz)/Q\longrightarrow w,\qquad E(Qz)/Q^2\longrightarrow zw/2 .
+\]
+Inverting the first limit gives $k_+/Q\to z_r=\sqrt{1+r^2}$. At this endpoint the velocity satisfies $U/Q\to z_r-1/(2z_r)$. Substitution gives
+\[
+ \lim\frac{\mathcal D(k_+)}{Q^2}
+ =\frac{z_r}{r}\left[\left(z_r-\frac1{2z_r}\right)^2-\frac14\right]-z_r r
+ =-\frac r{4z_r}.
+\]
+Adding the interior term proves the result.
+\end{proof}
+
+We can now combine these 2 exclusions with the strict derivative estimate at zero momentum.
+
+\begin{thm}
+For all sufficiently small $x>0$ the function $W(x,\cdot)$ has only one stationary point, with strictly negative derivative to its left and strictly positive derivative to its right.
+\end{thm}
+
+\begin{proof}
+At $x=0$ we have $\partial_Q W(0,1/n(Q))<0$ by Section 10. By analyticity the derivative stays strictly negative for small $x$ on any compact interval of positive $Q$. At $Q=0$ the strong coupling expansion gives derivative $-4/\pi$ in $Q$ uniformly in $x$.
+
+If there were extra stationary points for arbitrarily small $x$, take a sequence of them with $x\to0$. Necessarily $Q\to\infty$. Passing to a subsequence we may suppose that $p/Q$ has a limit in $[0,\infty]$. The preceding lemma forces the limit to be zero. The first lemma then confines $t$ to a compact subinterval of $(0,\infty)$ along the sequence. By Section 8 it must tend to $t_*$, where the zero is already unique in a fixed neighborhood. This is a contradiction. The signs follow from the 2 end expansions.
+\end{proof}
+
+The proof uses the effective mass estimate only to exclude stationary points in the bounded $Q$ range. The uniqueness of the global minimum in Section 8 needs only positivity of the effective mass ratio on compact coupling intervals.
+
+\section{Numerical results and rubidium}
+
+We return to the question of how much of the small momentum picture survives when the hole is taken all the way to the center of the rapidity interval. For comparison with the computations we formulate the question in its stronger, derivative form.
+
+\begin{conjecture}
+For each $0<x\leq\pi$ there is exactly one $\gamma_*(x)>0$ with $W_\gamma(x,\gamma_*)=0$. The derivative is negative below $\gamma_*(x)$ and positive above it.
+\end{conjecture}
+
+The 2 endpoint signs hold over this entire range by Section 3. Thus any failure of the conjecture must occur at an intermediate interaction strength. Figure 2 illustrates the change from the monotone effective mass curve to curves with an interior minimum. The weak coupling limit $1/2$ is approached particularly slowly at small positive $x$.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=2.28cm,y=5.45cm,font=\small]
+\foreach \y in {0.2,0.4,0.6,0.8,1}{
+ \draw[black!13] (-3,\y) -- (2,\y);
+ \node[left] at (-3,\y) {$\y$};}
+\foreach \x in {-3,-2,-1,0,1,2}{
+ \draw[black!13] (\x,0) -- (\x,1);
+ \draw (\x,0) -- (\x,-.015) node[below] {$10^{\x}$};}
+\draw[->] (-3,0) -- (2.3,0) node[right] {$\gamma$};
+\draw[->] (-3,0) -- (-3,1.07) node[above left] {$W$};
+\draw[black!58,very thick,dashed] plot coordinates {
+  (-3.00000,0.075215) (-2.91667,0.078908) (-2.83333,0.082781) (-2.75000,0.086845) (-2.66667,0.091107) (-2.58333,0.095578)
+  (-2.50000,0.100268) (-2.41667,0.105188) (-2.33333,0.110347) (-2.25000,0.115759) (-2.16667,0.121436) (-2.08333,0.127389)
+  (-2.00000,0.133633) (-1.91667,0.140181) (-1.83333,0.147048) (-1.75000,0.154250) (-1.66667,0.161801) (-1.58333,0.169719)
+  (-1.50000,0.178021) (-1.41667,0.186726) (-1.33333,0.195852) (-1.25000,0.205418) (-1.16667,0.215446) (-1.08333,0.225957)
+  (-1.00000,0.236973) (-0.91667,0.248517) (-0.83333,0.260613) (-0.75000,0.273286) (-0.66667,0.286563) (-0.58333,0.300470)
+  (-0.50000,0.315036) (-0.41667,0.330288) (-0.33333,0.346258) (-0.25000,0.362976) (-0.16667,0.380475) (-0.08333,0.398790)
+  (0.00000,0.417957) (0.08333,0.438014) (0.16667,0.459004) (0.25000,0.480974) (0.33333,0.503984) (0.41667,0.528102)
+  (0.50000,0.553413) (0.58333,0.580001) (0.66667,0.607923) (0.75000,0.637152) (0.83333,0.667513) (0.91667,0.698636)
+  (1.00000,0.729959) (1.08333,0.760790) (1.16667,0.790416) (1.25000,0.818211) (1.33333,0.843714) (1.41667,0.866657)
+  (1.50000,0.886952) (1.58333,0.904658) (1.66667,0.919929) (1.75000,0.932983) (1.83333,0.944062) (1.91667,0.953410)
+  (2.00000,0.961264)};
+\draw[black!58,very thick,dashed] (-2.95,1.12) -- ++(.25,0) node[right,black] {$x=0$};
+\draw[green!45!black,very thick] plot coordinates {
+  (-3.00000,0.293217) (-2.91667,0.280950) (-2.83333,0.268783) (-2.75000,0.256857) (-2.66667,0.245322) (-2.58333,0.234331)
+  (-2.50000,0.224037) (-2.41667,0.214586) (-2.33333,0.206116) (-2.25000,0.198750) (-2.16667,0.192600) (-2.08333,0.187752)
+  (-2.00000,0.184274) (-1.91667,0.182206) (-1.83333,0.181558) (-1.75000,0.182310) (-1.66667,0.184414) (-1.58333,0.187800)
+  (-1.50000,0.192381) (-1.41667,0.198065) (-1.33333,0.204762) (-1.25000,0.212391) (-1.16667,0.220883) (-1.08333,0.230182)
+  (-1.00000,0.240246) (-0.91667,0.251046) (-0.83333,0.262561) (-0.75000,0.274782) (-0.66667,0.287708) (-0.58333,0.301343)
+  (-0.50000,0.315699) (-0.41667,0.330790) (-0.33333,0.346636) (-0.25000,0.363260) (-0.16667,0.380688) (-0.08333,0.398948)
+  (0.00000,0.418074) (0.08333,0.438100) (0.16667,0.459066) (0.25000,0.481020) (0.33333,0.504017) (0.41667,0.528126)
+  (0.50000,0.553430) (0.58333,0.580014) (0.66667,0.607933) (0.75000,0.637159) (0.83333,0.667518) (0.91667,0.698640)
+  (1.00000,0.729962) (1.08333,0.760792) (1.16667,0.790417) (1.25000,0.818212) (1.33333,0.843714) (1.41667,0.866657)
+  (1.50000,0.886952) (1.58333,0.904658) (1.66667,0.919930) (1.75000,0.932984) (1.83333,0.944062) (1.91667,0.953410)
+  (2.00000,0.961264)};
+\draw[green!45!black,very thick] (-1.92,1.12) -- ++(.25,0) node[right,black] {$x=0.1$};
+\fill[green!45!black] (-1.836755,0.1815564561214) circle (2pt);
+\draw[violet!90!black,very thick] plot coordinates {
+  (-3.00000,0.450842) (-2.91667,0.446339) (-2.83333,0.441477) (-2.75000,0.436238) (-2.66667,0.430610) (-2.58333,0.424580)
+  (-2.50000,0.418143) (-2.41667,0.411297) (-2.33333,0.404048) (-2.25000,0.396412) (-2.16667,0.388417) (-2.08333,0.380103)
+  (-2.00000,0.371525) (-1.91667,0.362758) (-1.83333,0.353898) (-1.75000,0.345059) (-1.66667,0.336381) (-1.58333,0.328026)
+  (-1.50000,0.320175) (-1.41667,0.313027) (-1.33333,0.306795) (-1.25000,0.301693) (-1.16667,0.297929) (-1.08333,0.295694)
+  (-1.00000,0.295146) (-0.91667,0.296400) (-0.83333,0.299521) (-0.75000,0.304517) (-0.66667,0.311349) (-0.58333,0.319938)
+  (-0.50000,0.330183) (-0.41667,0.341972) (-0.33333,0.355198) (-0.25000,0.369765) (-0.16667,0.385593) (-0.08333,0.402621)
+  (0.00000,0.420805) (0.08333,0.440117) (0.16667,0.460547) (0.25000,0.482102) (0.33333,0.504805) (0.41667,0.528700)
+  (0.50000,0.553851) (0.58333,0.580325) (0.66667,0.608167) (0.75000,0.637337) (0.83333,0.667655) (0.91667,0.698744)
+  (1.00000,0.730039) (1.08333,0.760848) (1.16667,0.790456) (1.25000,0.818238) (1.33333,0.843732) (1.41667,0.866668)
+  (1.50000,0.886959) (1.58333,0.904662) (1.66667,0.919932) (1.75000,0.932985) (1.83333,0.944063) (1.91667,0.953411)
+  (2.00000,0.961264)};
+\draw[violet!90!black,very thick] (-0.89,1.12) -- ++(.25,0) node[right,black] {$x=0.5$};
+\fill[violet!90!black] (-1.015667,0.295113990215) circle (2pt);
+\draw[blue!70!black,very thick] plot coordinates {
+  (-3.00000,0.477476) (-2.91667,0.475321) (-2.83333,0.472972) (-2.75000,0.470417) (-2.66667,0.467640) (-2.58333,0.464626)
+  (-2.50000,0.461361) (-2.41667,0.457830) (-2.33333,0.454020) (-2.25000,0.449920) (-2.16667,0.445520) (-2.08333,0.440814)
+  (-2.00000,0.435799) (-1.91667,0.430478) (-1.83333,0.424863) (-1.75000,0.418972) (-1.66667,0.412837) (-1.58333,0.406501)
+  (-1.50000,0.400026) (-1.41667,0.393490) (-1.33333,0.386996) (-1.25000,0.380667) (-1.16667,0.374655) (-1.08333,0.369137)
+  (-1.00000,0.364313) (-0.91667,0.360405) (-0.83333,0.357647) (-0.75000,0.356274) (-0.66667,0.356510) (-0.58333,0.358546)
+  (-0.50000,0.362533) (-0.41667,0.368561) (-0.33333,0.376659) (-0.25000,0.386800) (-0.16667,0.398909) (-0.08333,0.412887)
+  (0.00000,0.428620) (0.08333,0.446000) (0.16667,0.464933) (0.25000,0.485346) (0.33333,0.507191) (0.41667,0.530454)
+  (0.50000,0.555144) (0.58333,0.581288) (0.66667,0.608892) (0.75000,0.637891) (0.83333,0.668079) (0.91667,0.699066)
+  (1.00000,0.730279) (1.08333,0.761021) (1.16667,0.790578) (1.25000,0.818320) (1.33333,0.843785) (1.41667,0.866702)
+  (1.50000,0.886980) (1.58333,0.904675) (1.66667,0.919940) (1.75000,0.932990) (1.83333,0.944065) (1.91667,0.953412)
+  (2.00000,0.961265)};
+\draw[blue!70!black,very thick] (0.14,1.12) -- ++(.25,0) node[right,black] {$x=1$};
+\fill[blue!70!black] (-0.719470,0.3561627823145) circle (2pt);
+\draw[magenta!85!black,very thick] plot coordinates {
+  (-3.00000,0.495830) (-2.91667,0.495422) (-2.83333,0.494975) (-2.75000,0.494486) (-2.66667,0.493951) (-2.58333,0.493367)
+  (-2.50000,0.492729) (-2.41667,0.492034) (-2.33333,0.491277) (-2.25000,0.490453) (-2.16667,0.489558) (-2.08333,0.488587)
+  (-2.00000,0.487535) (-1.91667,0.486400) (-1.83333,0.485176) (-1.75000,0.483861) (-1.66667,0.482452) (-1.58333,0.480949)
+  (-1.50000,0.479352) (-1.41667,0.477666) (-1.33333,0.475897) (-1.25000,0.474056) (-1.16667,0.472160) (-1.08333,0.470232)
+  (-1.00000,0.468304) (-0.91667,0.466418) (-0.83333,0.464631) (-0.75000,0.463014) (-0.66667,0.461659) (-0.58333,0.460679)
+  (-0.50000,0.460211) (-0.41667,0.460421) (-0.33333,0.461503) (-0.25000,0.463677) (-0.16667,0.467183) (-0.08333,0.472274)
+  (0.00000,0.479198) (0.08333,0.488181) (0.16667,0.499408) (0.25000,0.513008) (0.33333,0.529047) (0.41667,0.547532)
+  (0.50000,0.568413) (0.58333,0.591594) (0.66667,0.616921) (0.75000,0.644157) (0.83333,0.672949) (0.91667,0.702799)
+  (1.00000,0.733073) (1.08333,0.763049) (1.16667,0.791999) (1.25000,0.819282) (1.33333,0.844416) (1.41667,0.867104)
+  (1.50000,0.887230) (1.58333,0.904827) (1.66667,0.920031) (1.75000,0.933043) (1.83333,0.944097) (1.91667,0.953431)
+  (2.00000,0.961276)};
+\draw[magenta!85!black,very thick] (1.17,1.12) -- ++(.25,0) node[right,black] {$x=\pi$};
+\fill[magenta!85!black] (-0.481006,0.4601923715625) circle (2pt);
+\end{tikzpicture}
+\caption{Separation as the interaction varies, on a logarithmic coupling axis. Dots mark the computed stationary points. The dashed curve gives the limiting ratio $m/m_*$ at zero momentum.}
+\end{figure}
+
+\noindent{\em Numerical method.}
+We rescale $[-Q,Q]$ to $[-1,1]$ and use a Gauss-Legendre rule on each half, solving separately for the even and odd functions. Once $Z,Y$ are known at the nodes we integrate the kernel in the primitives exactly, using
+\[
+ \int_Q^k K(v-s)\,dv
+ =\frac{\arctan(k-s)-\arctan(Q-s)}{\pi}.
+\]
+This reduces each momentum equation to a scalar root search. For the energies we integrate $Y-cZ$ so that the large common linear part is removed before the 2 terms are added. We solve $S=0$ by bracketing in $1/Q$. A separate code computes $t_*$ by Laplace inversion, without solving any finite-interval equation.
+
+\begin{table}[!htb]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{|r|rr|rr|}\hline
+$x$ & $\gamma_*$ & $W_*$ & $\gamma_*/x^{4/3}$ & $W_*/x^{1/3}$\\
+\hline
+$\pi$ & 0.3303650 & 0.4601924 & 0.0718005 & 0.3142120 \\\hline
+2 & 0.3102944 & 0.4204111 & 0.1231404 & 0.3336805 \\\hline
+1 & 0.1907788 & 0.3561628 & 0.1907788 & 0.3561628 \\\hline
+0.5 & 0.0964568 & 0.2951140 & 0.2430559 & 0.3718203 \\\hline
+0.25 & 0.0442540 & 0.2409172 & 0.2809951 & 0.3824322 \\\hline
+0.1 & 0.0145628 & 0.1815565 & 0.3137462 & 0.3911515 \\\hline
+0.05 & 0.0060629 & 0.1455644 & 0.3291470 & 0.3951225 \\\hline
+0.02 & 0.0018545 & 0.1081084 & 0.3415931 & 0.3982749 \\\hline
+0.01 & 0.0007480 & 0.0861080 & 0.3471959 & 0.3996780 \\\hline
+
+$x\downarrow0$ & & & $0.3569278$ & $0.4020920$\\
+\hline
+\end{tabular}
+\caption{Stationary points computed from the finite-interval equations, with $W_*=W(x,\gamma_*)$. The last row comes independently from the limiting profile. Digits are given for comparison.}
+\end{table}
+
+For Table 1 the standard number of nodes on each half was $\max(48,8.5 Q)$ rounded up to a multiple of 16. For the refined computation we multiplied by $1.5$ before rounding. Over the 9 rows the largest relative changes were below $1.4\cdot10^{-10}$ in $\gamma_*$ and $4.7\cdot10^{-13}$ in $W_*$. As a check on the normalization we monitored $|cd^2/(\pi n)-1|$, which stayed below $10^{-12}$ in the refined rows.
+
+The convergence of the scaled coupling is particularly slow. We compare the first and second approximations of Theorem B with the finite-interval results. For instance the 2 approximations to the minimizing coupling are
+\[
+ \gamma_1=C_\gamma x^{4/3},\qquad \gamma_2=\gamma_1-B_\gamma x^2 .
+\]
+For the value we use $W_1=C_Wx^{1/3}$ and $W_2=W_1-B_Wx$. The entries below are absolute relative errors in percent, with the numerical values of Table 1 in the denominators.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{|r|rr|rr|}\hline
+$x$ & $\gamma_1$ & $\gamma_2$ & $W_1$ & $W_2$\\\hline
+0.25 & 27.023 & 2.967 & 5.141 & 0.2924\\\hline
+0.10 & 13.763 & 0.818 & 2.797 & 0.0868\\\hline
+0.05 & 8.440 & 0.316 & 1.764 & 0.0346\\\hline
+0.02 & 4.489 & 0.091 & 0.958 & 0.0102\\\hline
+0.01 & 2.803 & 0.036 & 0.604 & 0.0041\\\hline
+\end{tabular}
+\end{center}
+
+At $x=0.1$ the error in the coupling falls from about $14\%$ to less than $1\%$. On halving $x$ from $0.02$ to $0.01$, the errors of the second approximations decrease by factors of about $2^{1.35}$ and $2^{1.33}$ respectively. These figures suggest a relative error of order $x^{4/3}$, a rate which Theorem B leaves open.
+
+No finite-interval data enter the calculation of the 4 coefficients.
+
+We divide the transforms in Section 6 by $s,s^2,s^3$ to obtain the first 3 primitives on each half-line. We use the inversion method of de Hoog, Knight and Stokes \cite{dH}. For the unknowns $u,v>0$ the equations solved by Newton iteration are
+\[
+ \begin{split}
+ T_\infty(u)&=-T_\infty(-v)=t,\\
+ t^2\left(\frac1{H(u)}+\frac1{H(-v)}\right)
+ &=\frac73\big(I_\infty(u)+I_\infty(-v)\big).
+ \end{split}
+\]
+The 2 runs at 17 and 26 decimal digits of working precision agree to the digits displayed here,
+\[
+ \begin{array}{ll}
+ u\simeq1.8480690489,&v\simeq0.9734394059,\\
+ t_*\simeq1.2217707911,&D(t_*)\simeq1.8351579792,\\
+ C_\gamma\simeq0.3569278483,&C_W\simeq0.4020919842,\\
+ B_\gamma\simeq0.2123439459,&B_W\simeq0.0523575213.
+ \end{array}
+\]
+To compute the second terms we differentiate the expressions in Section 9 analytically, using $D'=tJ$, $D_3'=X/t$ and $dt/dz=-3t/(4z)$. The sign of the interior term in $D_3$ is important. These numerical evaluations play no role in the proof of uniqueness.
+
+One can also locate this minimum in the conventional units of the crossover. With the scale $p_*=4m^2 c/m_*$ of \cite{PM} in physical units, $p_*/(\hbar n)\sim3\gamma^{3/4}/\sqrt\pi$ at weak coupling. Thus at the minimum
+\[
+ \frac p{p_*}\longrightarrow\frac{\pi t_*}{3}\simeq1.27944 .
+\]
+The optimum lies a little beyond the conventional crossover momentum.
+
+\medskip
+\noindent{\em A stronger sign test.}
+It is natural to compactify the coupling axis at a scale comparable to that of the minimum. Put
+\[
+ \delta=\theta x^{4/3},\qquad \theta>0,\qquad y=\gamma/(\gamma+\delta),\qquad 0<y<1 .
+\]
+Strict positivity of the following expression would imply the conjecture by strict convexity in $y$ and the endpoint signs,
+\[
+ C=y^2(1-y)^2\frac{d^2W}{dy^2}
+   =\gamma^2 W_{\gamma\gamma}+2y\gamma W_\gamma.
+\]
+The factor $\theta$ cannot be arbitrary. By the analytic strong coupling expansion of Section 3, uniformly in $x$ for fixed $\theta$,
+\[
+ \gamma^2 C=24-8\theta x^{4/3}+O(\gamma^{-1}) .
+\]
+Thus positivity on the entire range requires $\theta\leq3\pi^{-4/3}\simeq0.652$. We use $\theta=1/2$ in the computations. Even if $C$ is always positive its infimum is zero.
+
+We give a formula for testing it directly to avoid differencing nearby energies. With the dot denoting $d/d\log n$ at fixed $x$, we have
+\[
+ \dot Z=d\big((c-U)R_++(c+U)R_-\big),\quad
+ \dot Y=-c^2Z_k+U(Z-cZ_Q)
+\]
+along each moving endpoint. Using $\dot c=cc'$ in $\mathcal D=Y^2/Z-c^2 Z-2E$ gives
+\[
+ \dot{\mathcal D}
+ =8Zc^3 R(Q,-Q)+d\big((U-c)^3R_+-(U+c)^3R_-\big).
+\]
+Indeed the terms without an endpoint kernel combine to $2Zc^2(1-c')$, and $1-c'=4cR(Q,-Q)$. Consequently
+\[
+ C=\frac{\dot S-(1+2y)S}{p^2}.
+\]
+This provides a test involving only 2 extra right hand sides in the linear systems.
+
+We have seen that $C$ decays like $\gamma^{-2}$ at strong coupling when $\theta<3\pi^{-4/3}$. At weak coupling Proposition 3.4 suggests a square root scale. We therefore consider
+\[
+ \widetilde C=\frac{(1+\gamma)^{5/2}}{\sqrt\gamma}\,C .
+\]
+The weak coupling limit requires a second derivative, so the first derivative estimate in Proposition 3.4 alone does not suffice.
+
+\begin{prop}
+Fix $\theta>0$. For $0<x\leq\pi$ let $u,b$ be given by
+\[
+ x=4\int_u^1\sqrt{1-v^2}\,dv,\qquad b=\sqrt{1-u^2}.
+\]
+Then for each fixed $x$ we have
+\[
+ \lim_{\gamma\downarrow0}\gamma^{3/2} W_{\gamma\gamma}(x,\gamma)
+ =\lim_{\gamma\downarrow0}\widetilde C(x,\gamma)=\frac{b^3}{3x^2}.
+\]
+The limiting function decreases strictly with $x$ and has minimum $1/(3\pi^2)$ at $x=\pi$.
+\end{prop}
+
+\begin{proof}
+We first need the 2 endpoint kernels in the interior. We claim that when $k/Q\to v$ with $-1<v<1$,
+\[
+ dR_\pm(k)\longrightarrow\frac{1\pm v}{2\sqrt{1-v^2}} .
+\]
+To see this use the characteristic formula of Lemma 5.1 with $h=k-Q$. Write $v_Q=k/Q$, put $y=-Qz$ in that integral and set $\rho_Q=(1+v_Q+z)/2$. Then
+\[
+ Z_Q+Z_k-aZ=d(Q) f_Q(Q,h)
+ =\frac Q2\int_0^{1-v_Q}
+ V(Q\rho_Q)\frac{d(Q)}{d(Q\rho_Q)}
+ Z(Q\rho_Q-Qz;Q\rho_Q)\,dz .
+\]
+Here $\rho_Q$ stays bounded away from zero and $0\leq z\leq2\rho_Q$. The semicircle estimate of Section 3 gives
+\[
+ Q^{-1}Z(Q\rho_Q-Qz;Q\rho_Q)
+ =\sqrt{(1+v_Q)z}+O(Q^{-1/2})
+\]
+uniformly, including $z=0$. Also $Q^2V(Q\rho_Q)=3/(4\rho_Q^2)+o(1)$ and $d(Q)/d(Q\rho_Q)=\rho_Q^{-1/2}+o(1)$ uniformly. Thus with $\rho=(1+v+z)/2$ the limit of the integral including its prefactor is
+\[
+ \frac38\sqrt{1+v}\int_0^{1-v}\frac{\sqrt z}{\rho^{5/2}}\,dz
+ =\frac{(1-v)^{3/2}}{2\sqrt{1+v}} .
+\]
+For the equality differentiate $(z/\rho)^{3/2}$. Adding $aZ\to\sqrt{1-v^2}/2$ gives $Z_Q+Z_k\to(1-v)/\sqrt{1-v^2}$. This is the limit of $2dR_-$ by Lemma 2.1, and reflection gives the other sign.
+
+On the hole side we have $k_-/Q\to u$, $Z(k_-)/Q\to b$, $U(k_-)/Q\to u/2$. Since $c/Q\to1/2$ and $QR(Q,-Q)\to1/4$, the formula for $\dot{\mathcal D}$ now gives
+\[
+ \frac{\dot{\mathcal D}(k_-)}{Q^3}\longrightarrow
+ \frac b4+\frac{(u-1)^3(1+u)-(u+1)^3(1-u)}{16b}
+ =\frac{b^3}8 .
+\]
+
+On the particle side $k_+\sim xQ^2/4$. Differentiating the equation for $Z$ gives
+\[
+ |Z_k(k_+)|=O(Q^2/k_+^3),\qquad Z_Q(k_+)=O(Q/k_+^2).
+\]
+Indeed $\int_{-Q}^Q Z=2\pi n=O(Q^2)$, whereas the derivative in $Q$ uses the 2 boundary terms and $\int_{-Q}^Q Z_Q=2d(d-1)$, with $Z_Q\geq0$. The cancellation of the leading cubes is important here. By Lemma 2.1,
+\[
+ d\big((U-c)^3R_+-(U+c)^3R_-\big)
+ =-(U^3+3Uc^2)Z_k-(3U^2c+c^3)Z_Q .
+\]
+Since $U(k_+)=O(k_+)$ and $Z(k_+)=O(1)$, we get $\dot{\mathcal D}(k_+)=O(Q^2)$.
+
+It follows that $\dot S/Q^3\to b^3/8$, whereas $S/Q^3\to b^3/12$ by Proposition 3.4. Use $y\to0$, $p\sim xQ^2/4$ and $\sqrt\gamma\sim2/Q$ in the formula for $C$. This gives the limit for $\widetilde C$, and the term $2y\gamma W_\gamma$ is $o(\sqrt\gamma)$ by Proposition 3.4.
+
+Finally $(b^3)'=3u/4$ with the derivative taken in $x$, and
+\[
+ ux\leq4\int_u^1 v\sqrt{1-v^2}\,dv=\frac43 b^3 .
+\]
+Hence $x(b^3)'\leq b^3$, which gives strict decrease of $b^3/x^2$. At $x=\pi$ we have $u=0$ and $b=1$.
+\end{proof}
+
+We sampled 75 momenta between $0.01$ and $\pi$ and 105 logarithmically spaced values of $1/Q$ from $0.009$ to 48, corresponding to $0.000317\lesssim\gamma\lesssim148.8$. There was one sign change of $S$ for each sampled momentum. The smallest $C$ for each momentum occurred at the largest coupling. By contrast the smallest sampled value of $\widetilde C$ was $0.0337901$, at $x=\pi$ and the smallest coupling. The preceding proposition explains its proximity to $1/(3\pi^2)\simeq0.0337737$.
+
+The following table compares $\widetilde C$ at 3 interval sizes with its limit. We used the refined quadrature of Table 1 with $\theta=1/2$. Changing from the standard to the refined rule changed the entries by less than $2\cdot10^{-12}$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{|c|r|r|r|r|}\hline
+$x$ & $Q=20$ & $Q=50$ & $Q=100$ & $Q\to\infty$\\\hline
+$\pi/4$  & 0.2366939 & 0.2469173 & 0.2487090 & 0.2493585\\\hline
+$\pi/2$  & 0.1029967 & 0.1032989 & 0.1033801 & 0.1034132\\\hline
+$3\pi/4$ & 0.0570684 & 0.0566311 & 0.0565759 & 0.0565586\\\hline
+$\pi$    & 0.0342908 & 0.0338550 & 0.0337940 & 0.0337737\\\hline
+\end{tabular}
+\end{center}
+
+Over this range the first 2 rows approach their limits from below and the last 2 from above. Thus the limit at a given $x$ need not be a lower bound at that $x$. It remains open whether $1/(3\pi^2)$ is the infimum of $\widetilde C$ over all $0<x\leq\pi$ and $\gamma>0$ for $\theta=1/2$. Such a bound would imply Conjecture 12.1.
+
+At 16 separate test points we compared $S/p^2$ and $C$ to five-point differences in $\log\gamma$ with step $0.001$. The largest absolute discrepancies were below $2.4\cdot10^{-11}$ and $5.0\cdot10^{-8}$ respectively. These checks cover a finite grid and give no interval bounds between its points.
+
+\medskip
+\noindent{\em Physical units.}
+For a homogeneous $^{87}$Rb gas write $q=p/\hbar$ for the wave number of the probe. Restoring units, the separation in ordinary frequency is
+\[
+ \Delta\nu=\frac{E_{\rm I}-E_{\rm II}}{2\pi\hbar}
+ =\frac{\hbar n^2}{2\pi m}\,x^2 W(x,\gamma),\qquad x=q/n .
+\]
+For illustration take $n=1\,\mu{\rm m}^{-1}$ and $m=1.44316\cdot10^{-25}\,{\rm kg}$. The frequency factor is then about $116.3\,{\rm Hz}$. The following values use the computed stationary points at finite momentum.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{|r|r|r|r|}\hline
+$q$ in $\mu{\rm m}^{-1}$ & $\gamma_*$ & $W_*$ & $\Delta\nu$ in Hz\\
+\hline
+0.25 & 0.04425 & 0.24092 & 1.75\\\hline
+0.50 & 0.09646 & 0.29511 & 8.58\\\hline
+1.00 & 0.19078 & 0.35616 & 41.42\\\hline
+2.00 & 0.31029 & 0.42041 & 195.58\\\hline
+
+\end{tabular}
+\end{center}
+
+These are illustrative parameters for the ideal one-dimensional gas. Varying $g$ at fixed $n,q$ moves along one of our curves. Varying $n$ at fixed $g,q$ moves along a ray $x/\gamma=\hbar^2 q/(mg)$ instead. To keep $x$ fixed in a density sweep one has to vary $q$ proportionally to $n$ and account for the $n^2$ in the frequency factor.
+
+The distinction can be made precise even without assuming the conjecture. Fix $\lambda=\hbar^2 q/(mg)>0$. Along $x=\lambda\gamma$ and in the units of Section 1 the momentum is simply $p=\lambda$. As $\gamma\downarrow0$ we have $t=\lambda/d\to0$. Thus $h_\pm\sim\pm t$, $I(Q,h_\pm)\sim t^2/2$ and $cI_Q=o(I)$ by Section 5. The first identity in Section 8 gives
+\[
+ W(\lambda\gamma,\gamma)\sim\frac{3}{4d}
+ \sim\frac{3}{4\sqrt\pi}\gamma^{1/4}.
+\]
+It follows that in this ideal model the infimum of the separation along the density sweep is zero and is never attained at finite density. This statement concerns the mathematical limit of the one-dimensional equations. At fixed transverse confinement an arbitrarily large density would take the gas outside their range of validity.
+
+The numbers in the rubidium experiment give a useful sense of scale. Fabbri and collaborators \cite{F} report $q=7.3(2)\,\mu{\rm m}^{-1}$, approximately $0.6 k_F$ with $k_F=\pi n$. They also discuss the distinction between fixed $q$ and fixed $q/k_F$. As a separate calculation, take a single uniform tube at $x=0.6\pi$ and $q=7.3\,\mu{\rm m}^{-1}$, so that $n\simeq3.87\,\mu{\rm m}^{-1}$. A coupling sweep at this fixed density gives the numerical stationary point
+\[
+ \gamma_*\simeq0.302,\qquad W_*\simeq0.415,\qquad
+ \Delta\nu\simeq2.57\,{\rm kHz}.
+\]
+This is a zero temperature calculation for a hypothetical sweep. The experiment measured deposited energy in an array of tubes with a distribution of densities at finite temperature.
+
+Meinert and collaborators \cite{Mein} used a Feshbach resonance to vary the coupling in cesium. They kept $q=3.24(3)\,\mu{\rm m}^{-1}$ fixed. The density distribution changed with the scattering length, giving $0.3\lesssim q/k_F\lesssim1$ over the sweep. Thus the experiment samples a range of $x$ as well as a range of $\gamma$. The last point $x=\pi$ of our momentum interval would correspond to $\gamma_*\simeq0.3304$ in a uniform tube if $x$ were held there.
+
+There is a second distinction. The width of a Bragg peak depends on the spectral weights. In the ideal uniform gas at zero temperature the density operator acting on the ground state puts one atom into the recoil state. The response is a single line, whereas $E_{\rm I}-E_{\rm II}$ tends to $p^2/(2m)$ as the interaction is switched off at fixed positive momentum in our range. Thus a broadening of the peak with increasing coupling is compatible with a decreasing separation. Resolving both thresholds would be needed for a direct test of the minimum.
+
+Restoring units in the 2 terms of the expansion gives
+\[
+ \begin{aligned}
+ g_*(q)&=\frac{\hbar^2}{m}\left(
+   C_\gamma \frac{q^{4/3}}{n^{1/3}}-B_\gamma\frac{q^2}{n}
+   +o(q^2/n)\right),\\
+ \Delta\nu_*(q)&=\frac{\hbar}{2\pi m}\left(
+   C_W\frac{q^{7/3}}{n^{1/3}}-B_W\frac{q^3}n
+   +o(q^3/n)\right)
+ \end{aligned}
+\]
+as $q\downarrow0$ at fixed density. Here $g_*(q)$ is the physical contact coupling that minimizes the separation. Thus doubling the probe wave number at fixed density multiplies the optimal coupling by $2^{4/3}$ and the smallest frequency separation by $2^{7/3}$ to leading order. Both ratios approach their limits from below if the correction coefficients have the signs found numerically.
+
+How large is this separation compared with the phonon energy? Let $c_*$ denote the physical sound speed at $g_*(q)$ and let $\nu_{\rm lin}=c_*q/(2\pi)$ be the frequency given by the common tangent. Restoring the speed unit $g_*/\hbar$ in the weak coupling equivalent of Section 9 gives
+\[
+ c_*\sim\frac{\hbar n}{m}\sqrt{\gamma_*},\qquad
+ \frac{\Delta\nu_*}{\nu_{\rm lin}}=\frac{\hbar q}{m c_*}\,W_*
+ \sim\frac{C_W}{\sqrt{C_\gamma}}\,x^{2/3}.
+\]
+The coefficient is about $0.6730$. Thus along the minimizing curve $\nu_{\rm lin}$ decreases like $q^{5/3}$ at fixed density, and the fraction of that frequency separating the 2 branches decreases like $q^{2/3}$. By Lemma 1.2 the tangent lies between the 2 branches, so the same fraction bounds the relative error, measured against $\nu_{\rm lin}$, of using the tangent for either one.
+
+The prediction concerns the dispersion of a homogeneous gas. To connect it to a sonic horizon one would still have to study the propagation and conversion of excitations in a spatially varying flow. The present calculation makes no assertion about spontaneous emission at such a horizon.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{4.2pt}
+\bibitem{AL} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, \href{https://doi.org/10.5281/zenodo.25500995}{\mbox{zenodo:25500995}} (2026).
+\bibitem{dH} F.R. de Hoog, J.H. Knight and A.N. Stokes, An improved method for numerical inversion of Laplace transforms, \emph{SIAM J. Sci. Statist. Comput.} \textbf{3} (1982), 357-366.
+\bibitem{DYC} B. Doyon, T. Yoshimura and J.S. Caux, Soliton gases and generalized hydrodynamics, \emph{Phys. Rev. Lett.} \textbf{120} (2018), 045301.
+\bibitem{F} N. Fabbri, M. Panfil, D. Cl\'ement, L. Fallani, M. Inguscio, C. Fort and J.S. Caux, Dynamical structure factor of one-dimensional Bose gases: experimental signatures of beyond-Luttinger-liquid physics, \emph{Phys. Rev. A} \textbf{91} (2015), 043617.
+\bibitem{H} S.W. Hawking, Particle creation by black holes, \emph{Commun. Math. Phys.} \textbf{43} (1975), 199-220.
+\bibitem{Hutson} V. Hutson, The circular plate condenser at small separations, \emph{Proc. Cambridge Philos. Soc.} \textbf{59} (1963), 211-224.
+\bibitem{Lieb} E.H. Lieb, Exact analysis of an interacting Bose gas. II. The excitation spectrum, \emph{Phys. Rev.} \textbf{130} (1963), 1616-1624.
+\bibitem{LL} E.H. Lieb and W. Liniger, Exact analysis of an interacting Bose gas. I. The general solution and the ground state, \emph{Phys. Rev.} \textbf{130} (1963), 1605-1616.
+\bibitem{Love} E.R. Love, The electrostatic field of two equal circular co-axial conducting disks, \emph{Quart. J. Mech. Appl. Math.} \textbf{2} (1949), 428-451.
+\bibitem{Mein} F. Meinert, M. Panfil, M.J. Mark, K. Lauber, J.S. Caux and H.C. N\"agerl, Probing the excitations of a Lieb-Liniger gas from weak to strong coupling, \emph{Phys. Rev. Lett.} \textbf{115} (2015), 085301.
+\bibitem{N} J.R. Mu\~noz de Nova, K. Golubkov, V.I. Kolobov and J. Steinhauer, Observation of thermal Hawking radiation and its temperature in an analogue black hole, \emph{Nature} \textbf{569} (2019), 688-691.
+\bibitem{O} M. Olshanii, Atomic scattering in the presence of an external confinement and a gas of impenetrable bosons, \emph{Phys. Rev. Lett.} \textbf{81} (1998), 938-941.
+\bibitem{Pan} M. Panfil and Z. Ristivojevic, Local properties of the rapidity distribution in the Lieb-Liniger model, \emph{Phys. Rev. Lett.} \textbf{135} (2025), 020408.
+\bibitem{PR} A. Petkovi\'c and Z. Ristivojevic, Spectrum of elementary excitations in Galilean-invariant integrable models, \emph{Phys. Rev. Lett.} \textbf{120} (2018), 165302.
+\bibitem{Popov} V.N. Popov, Theory of one-dimensional Bose gas with point interaction, \emph{Theoret. Math. Phys.} \textbf{30} (1977), 222-226.
+\bibitem{PM} M. Pustilnik and K.A. Matveev, Low-energy excitations of a one-dimensional Bose gas with weak contact repulsion, \emph{Phys. Rev. B} \textbf{89} (2014), 100504(R).
+\bibitem{PM2} M. Pustilnik and K.A. Matveev, Fate of classical solitons in one-dimensional quantum systems, \emph{Phys. Rev. B} \textbf{92} (2015), 195146.
+\bibitem{Mom} Z. Ristivojevic, Exact results for the moments of the rapidity distribution in Galilean-invariant integrable models, \emph{Phys. Rev. Lett.} \textbf{130} (2023), 020401.
+\bibitem{Rist} Z. Ristivojevic, The Lieb-Liniger model, \emph{J. Phys. A} \textbf{59} (2026), 373001.
+\bibitem{S} J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, \emph{Nature Phys.} \textbf{12} (2016), 959-965.
+\bibitem{TW} C.A. Tracy and H. Widom, On the ground state energy of the $\delta$-function Bose gas, \emph{J. Phys. A} \textbf{49} (2016), 294001.
+\bibitem{U} W.G. Unruh, Experimental black-hole evaporation?, \emph{Phys. Rev. Lett.} \textbf{46} (1981), 1351-1353.
+\end{thebibliography}
+\endgroup
+
+\end{document}
